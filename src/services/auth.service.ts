@@ -1,0 +1,97 @@
+"use strict";
+// Interfaces
+import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import User from "../models/User";
+import RedisService from "./redisService";
+import redisKeys from "../utils/redisKeys";
+import config from "../config/config";
+import jwt from 'jsonwebtoken';
+
+class AuthService {
+    async login(mobileNo: string): Promise<any> {
+      try {
+        const user: UserInterface = await this.getUserByMobile(mobileNo);
+        if(user) return user;
+        else {
+          const data = await new User({username: mobileNo, mobile_no: mobileNo}).save();
+          return data.toJSON();
+        }
+      } catch(err) {
+        throw err;
+      }
+    }
+    async getUsers(): Promise<any[]> {
+        try {
+            
+            let users = await User.fetchAll();
+            const usersJson: UserInterface[] = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
+    async insertUser(data: UserInterface): Promise<any> {
+        try {
+            let user = await new User(data).save();
+            return user.toJSON();
+        } catch(err) {
+            throw err;
+        }
+    }
+
+    async getUserById(id: string): Promise<any> {
+        try {
+            let users = await new User().where({id}).fetch();;
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
+    async getUserByMobile(mobile: string): Promise<any> {
+        try {
+            let users = await new User().where({mobile_no: mobile}).fetch();;
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            return null;
+        }
+    }
+
+    async storeUserOtp(userId: string, otp: string) {
+        try {
+            const otpKey = redisKeys.usersOtp(userId);
+            await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
+        } catch(err) {
+            throw err;
+        }
+    }
+
+    async verifyUserOtp(userId: string, otp: string): Promise<boolean> {
+        try {
+            const otpKey = redisKeys.usersOtp(userId);
+            const storedOTP = await RedisService.getKey(otpKey);
+            if(storedOTP === otp) {
+                RedisService.deleteKey(otpKey);
+                return true;
+            } else {
+                return false;
+            }
+        } catch(err) {
+            throw err;
+        }
+    }
+
+    generateAuthToken(userId: string): string {
+        const token:string = jwt.sign({ id: userId }, config.auth_secret_key);
+        return token;
+    }
+
+}
+
+export default new AuthService();

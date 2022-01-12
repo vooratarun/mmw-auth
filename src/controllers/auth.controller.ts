@@ -1,0 +1,43 @@
+import {logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
+import * as ei from "../typescript_helpers/interfaces/express";
+import statusCode from "../utils/statusCode";
+import authService from '../services/auth.service';
+import profileService from '../services/profile/profile.service';
+import { handleStringParam, generateOtp } from "../utils/helper";
+
+// Interfaces
+import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+
+class AuthController {
+    async login(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let mobileNo: string = handleStringParam(req.body.mobile_no);
+            const user: UserInterface = await authService.login(mobileNo);
+            await authService.storeUserOtp(user.id, generateOtp());
+            successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+        }
+    }
+
+    async loginVerify(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let id: string = handleStringParam(req.body.id);
+            let otp: string = handleStringParam(req.body.otp);
+            const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
+            if(isOTPValid) {
+                const user = await profileService.getUserById(id);
+                user.authToken = authService.generateAuthToken(id);
+                successHandler(statusCode.SUCCESS.message, user, req, res);
+            } else {
+                successHandler(statusCode.INVALID_OTP.message, null, req, res);
+            }
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+        }
+    }
+}
+
+export default new AuthController();

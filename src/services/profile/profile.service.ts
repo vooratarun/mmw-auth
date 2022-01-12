@@ -1,0 +1,50 @@
+"use strict";
+// Interfaces
+import {UserInterface} from "../../typescript_helpers/interfaces/userInterfaces";
+import User from "../../models/User";
+import RedisService from "../redisService";
+import redisKeys from "../../utils/redisKeys";
+
+class ProfileService {
+    async getUsers(): Promise<any[]> {
+        try {
+            let getUsersFromRedis: any = await RedisService.getKey(redisKeys.users); // Get users from redis first
+            //If data is present sent it back to the user
+            if(getUsersFromRedis) {
+                getUsersFromRedis = JSON.parse(getUsersFromRedis);
+                return getUsersFromRedis;
+            }
+            //If not present in redis get it from database then store in redis and sent it back to the user
+            let users = await User.fetchAll();
+            const usersJson: UserInterface[] = users.toJSON();
+            RedisService.setKey(redisKeys.users, JSON.stringify(users))
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
+    async insertUser(data: UserInterface): Promise<any> {
+        try {
+            let user = await new User(data).save();
+            return user.toJSON();
+        } catch(err) {
+            throw err;
+        }
+    }
+
+    async getUserById(id: string): Promise<any> {
+        try {
+            let users = await new User().where({id}).fetch();;
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
+}
+
+export default new ProfileService();
