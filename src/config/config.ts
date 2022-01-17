@@ -6,11 +6,6 @@ let env: envValues = <envValues | null>process.env.NODE_ENV || "development";
 let config: configObj = {
     development: {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
-        gmail_user: "",
-        gmail_oauth_client_id: "",
-        gmail_oauth_client_secret: "",
-        gmail_oauth_redirect_uri: "",
-        gmail_oauth_refresh_token: "",
         port: 46645,
         redisConnection: {
             port: 6379,
@@ -21,7 +16,16 @@ let config: configObj = {
         redisOtpExpiry: 60 * 3 // 3 minutes
     },
     "staging": {
-
+        auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
+        port: process.env.PORT || 3000,
+        redisConnection: {
+            port: 12577,
+            host: 'redis-12577.c212.ap-south-1-1.ec2.cloud.redislabs.com',
+            db: 0,
+            maxRetriesPerRequest: 100,
+            password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
+        },
+        redisOtpExpiry: 60 * 3 // 3 minutes
     },
     "production": (function makeStringifiedJsonAsJson() {
         let configObj: any = {};

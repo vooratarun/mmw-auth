@@ -2,7 +2,7 @@
 exports.up = function(knex) {
     return Promise.all([
 		knex.schema.createTable('users', function(table){
-			table.uuid('id').primary().notNullable().defaultTo(knex.raw('gen_random_uuid()'));
+			table.uuid('id').primary().notNullable().defaultTo(knex.raw('uuid_generate_v1()'));
 			table.string('name');
 			table.string('username').unique().notNull();
 			table.string('email');

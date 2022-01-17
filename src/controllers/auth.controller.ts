@@ -1,4 +1,4 @@
-import {logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
+import {errHandler, logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
 import * as ei from "../typescript_helpers/interfaces/express";
 import statusCode from "../utils/statusCode";
 import authService from '../services/auth.service';
@@ -29,9 +29,9 @@ class AuthController {
             if(isOTPValid) {
                 const user = await profileService.getUserById(id);
                 user.authToken = authService.generateAuthToken(id);
-                successHandler(statusCode.SUCCESS.message, user, req, res);
+                successHandler(statusCode.SUCCESS.message, user, req, res).then();
             } else {
-                successHandler(statusCode.INVALID_OTP.message, null, req, res);
+                errHandler(statusCode.INVALID_OTP.code,statusCode.INVALID_OTP.message, req, res);
             }
         }
         catch(err) {

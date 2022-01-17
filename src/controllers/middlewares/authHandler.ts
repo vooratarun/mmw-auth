@@ -5,10 +5,10 @@ const jwt = require("jsonwebtoken");
 import {logErrorAndSendToErrHandler} from "../../utils/responseHandlers";
 import config from "../../config/config";
 import * as ei from "./../../typescript_helpers/interfaces/express";
-import {JwtTokenResposne} from "./../../typescript_helpers/interfaces/validations";
+import {JwtTokenResposne} from "../../typescript_helpers/interfaces/validations";
 import statusCode from "./../../utils/statusCode";
 
-class AuthController {
+class AuthHandler {
     verifytoken(req: ei.Request, res: ei.Response, next: ei.NextFunction) {
         // Check if bearer is undefined
         if(req.headers['authorization']) {
@@ -20,7 +20,7 @@ class AuthController {
                     return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl, err);
                 }
                 req.decoded = authData;
-        
+
                 return next();
                 });
         } else {
@@ -38,7 +38,7 @@ class AuthController {
                 return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl, err);
                 }
                 req.decoded = authData;
-        
+
                 return next();
                 });
         } else {
@@ -47,4 +47,4 @@ class AuthController {
     }
 }
 
-export default new AuthController();
+export default new AuthHandler();
