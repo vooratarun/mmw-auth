@@ -5,12 +5,12 @@ const jwt = require("jsonwebtoken");
 import {logErrorAndSendToErrHandler} from "../../utils/responseHandlers";
 import config from "../../config/config";
 import * as ei from "./../../typescript_helpers/interfaces/express";
-import {JwtTokenResposne} from "./../../typescript_helpers/interfaces/validations";
+import {JwtTokenResposne} from "../../typescript_helpers/interfaces/validations";
 import statusCode from "./../../utils/statusCode";
 import redisKeys from '../../utils/redisKeys';
 import RedisService from '../../services/redisService';
 
-class AuthController {
+class AuthHandler {
     async verifyToken(req: ei.Request, res: ei.Response, next: ei.NextFunction) {
         const isExpired = await RedisService.getKey(redisKeys.expiredJWT(req.headers['authorization']))
         // Check if bearer is undefined
@@ -22,7 +22,7 @@ class AuthController {
                     return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl, err);
                 }
                 req.decoded = authData;
-        
+
                 return next();
                 });
         } else {
@@ -40,7 +40,7 @@ class AuthController {
                 return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl, err);
                 }
                 req.decoded = authData;
-        
+
                 return next();
                 });
         } else {
@@ -66,4 +66,4 @@ class AuthController {
     }
 }
 
-export default new AuthController();
+export default new AuthHandler();

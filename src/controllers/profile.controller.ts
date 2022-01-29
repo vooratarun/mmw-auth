@@ -9,13 +9,13 @@ import { handleStringParam } from "../utils/helper";
 import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
 
 
+
 class ProfileController {
     async getUserById(req: ei.Request, res: ei.Response): Promise<void> {
         try {
             let id: string = req.decoded.id;
 
             let data: UserInterface = await profileService.getUserById(id) || {};
-            console.log(data)
             successHandler(statusCode.SUCCESS.message, {id: data.id, mobile_no: data.mobile_no}, req, res);
         }
         catch(err) {

@@ -28,16 +28,14 @@ module.exports = {
   staging: {
     client: 'postgresql',
     connection: {
-      database: 'my_db',
-      user:     'username',
-      password: 'password'
+      host  : "mmw-stage.cbkjocshpc2a.ap-south-1.rds.amazonaws.com",
+      database: 'mmw',
+      user:     'postgres',
+      password: '2v2g6UffqnxArNdRTl8x'
     },
     pool: {
       min: 2,
       max: 10
-    },
-    migrations: {
-      tableName: 'knex_migrations'
     }
   },
 

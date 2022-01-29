@@ -1,4 +1,4 @@
-import {logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
+import {errHandler, logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
 import * as ei from "../typescript_helpers/interfaces/express";
 import statusCode from "../utils/statusCode";
 import authService from '../services/auth.service';
@@ -36,7 +36,7 @@ class AuthController {
                 }
                 successHandler(statusCode.SUCCESS.message, response, req, res);
             } else {
-                successHandler(statusCode.INVALID_OTP.message, null, req, res);
+                errHandler(statusCode.INVALID_OTP.code,statusCode.INVALID_OTP.message, req, res);
             }
         }
         catch(err) {
