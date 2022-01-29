@@ -33,6 +33,6 @@ process.on("unhandledRejection", e => {
     process.exit(1);
 });
 
-app.use('/api/v1', v1);
+app.use('/auth/v1', v1);
 
 app.listen(config.port, () => console.log("app is running on ", config.port));

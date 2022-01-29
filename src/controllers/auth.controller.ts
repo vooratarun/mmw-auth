@@ -28,8 +28,13 @@ class AuthController {
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
                 const user = await profileService.getUserById(id);
-                user.authToken = authService.generateAuthToken(id);
-                successHandler(statusCode.SUCCESS.message, user, req, res);
+                const authToken = authService.generateAuthToken(id);
+
+                const response = {
+                    id: user.id,
+                    authToken
+                }
+                successHandler(statusCode.SUCCESS.message, response, req, res);
             } else {
                 successHandler(statusCode.INVALID_OTP.message, null, req, res);
             }

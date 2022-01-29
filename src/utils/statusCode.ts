@@ -54,6 +54,10 @@ var statusCode = {
   "INVALID_OTP": {
     code: 400,
     message: "Invalid Otp"
+  },
+  "DEVICE_TOKEN_REQUIRED": {
+    code: 422,
+    message: "Device token required"
   }
 };
 

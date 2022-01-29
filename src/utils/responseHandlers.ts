@@ -18,12 +18,12 @@ export async function errHandler(code: number, message: string, req: ei.Request,
 
         if(req && req.headers && req.headers["accept-encoding"] == "gzip") {
             res.set({ 'Content-Encoding': 'gzip'});
-            res.status(code).send(await gzip(JSON.stringify({success: false, message, code})));
+            res.status(code).send(await gzip(JSON.stringify({status: code, message})));
         }
-        else res.status(code).json({success: false, message, code});
+        else res.status(code).json({status: code, message});
     }
     catch(err) {
-        res.status(code).json({success: false, message, code});
+        res.status(code).json({status: code, message});
         console.log("getting error while zipping", err);
         logtraces( err, __filename, "successHandler", req.originalUrl);
     }
@@ -33,14 +33,14 @@ export  async function successHandler(message: string, data: any, req: ei.Reques
     try {
         if(req && req.headers && req.headers["accept-encoding"] == "gzip") {
             res.set({ 'Content-Encoding': 'gzip'});
-            res.status(200).send(await gzip(JSON.stringify({success: true, code: 200, message, data})));
+            res.status(200).send(await gzip(JSON.stringify({status: 200, message, data})));
         }
         else {
-            res.status(200).json({success: true, code: 200, message, data});
+            res.status(200).json({status: 200, message, data});
         }
     }
     catch(err) {
-        res.status(200).json({success: true, code: 200, message, data});
+        res.status(200).json({status: 200, message, data});
         console.log("getting error while zipping", err);
         logtraces( err, __filename, "successHandler", req.originalUrl);
     }

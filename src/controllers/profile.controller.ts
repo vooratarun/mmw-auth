@@ -12,10 +12,34 @@ import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
 class ProfileController {
     async getUserById(req: ei.Request, res: ei.Response): Promise<void> {
         try {
-            let id: string = handleStringParam(req.params.id);
+            let id: string = req.decoded.id;
 
             let data: UserInterface = await profileService.getUserById(id) || {};
-            successHandler(statusCode.SUCCESS.message, data, req, res);
+            console.log(data)
+            successHandler(statusCode.SUCCESS.message, {id: data.id, mobile_no: data.mobile_no}, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+        }
+    }
+
+    async logout(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            successHandler(statusCode.SUCCESS.message, null, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+        }
+    }
+
+    async updateDeviceToken(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let deviceToken: string = handleStringParam(req.body.deviceToken);
+            if(!deviceToken) {
+                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "getUserById", req.originalUrl, null);
+            }
+            await profileService.updateDeviceToken(req.decoded.id, deviceToken);
+            successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
