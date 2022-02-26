@@ -36,7 +36,7 @@ class ProfileService {
 
     async getUserById(id: string): Promise<any> {
         try {
-            let users = await new User().where({id}).fetch();;
+            let users = await new User().where({id}).fetch({withRelated: ['state_id']});
             const usersJson: UserInterface = users.toJSON();
             return usersJson;           
         }

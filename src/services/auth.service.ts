@@ -1,7 +1,9 @@
 "use strict";
 // Interfaces
 import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {StateInterface} from '../typescript_helpers/interfaces/stateInterface';
 import User from "../models/User";
+import State from '../models/State';
 import RedisService from "./redisService";
 import redisKeys from "../utils/redisKeys";
 import config from "../config/config";
@@ -90,6 +92,28 @@ class AuthService {
     generateAuthToken(userId: string): string {
         const token:string = jwt.sign({ id: userId }, config.auth_secret_key);
         return token;
+    }
+
+    async updateOnboardingData(id: string, name: string, stateId: string): Promise<any> {
+        try {
+            let users = await new User().where({id}).save({name, state_id: stateId}, {patch: true});
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
+    async getStates(): Promise<any[]> {
+        try {
+            let users = await new State().fetchAll({columns: ['id', 'name']});
+            const statesJson: StateInterface[] = users.toJSON();
+            return statesJson;           
+        }
+        catch(err) {
+            throw err;
+        }
     }
 
 }

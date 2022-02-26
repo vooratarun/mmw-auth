@@ -32,12 +32,42 @@ class AuthController {
 
                 const response = {
                     id: user.id,
+                    show_onboarding: user.show_onboarding,
                     authToken
                 }
                 successHandler(statusCode.SUCCESS.message, response, req, res);
             } else {
                 errHandler(statusCode.INVALID_OTP.code,statusCode.INVALID_OTP.message, req, res);
             }
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+        }
+    }
+
+    async getOnboardingData(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            const data = await authService.getStates();
+
+            successHandler(statusCode.SUCCESS.message, {states: data}, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+        }
+    }
+
+    async updateOnboardingData(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let name: string = handleStringParam(req.body.name);
+            let stateId: string = handleStringParam(req.body.state_id);
+            
+            if(!name || !stateId) {
+                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
+            }
+
+            await authService.updateOnboardingData(req.decoded.id, name, stateId);
+
+            successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
