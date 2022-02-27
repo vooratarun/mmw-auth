@@ -60,8 +60,8 @@ class AuthController {
         try {
             let name: string = handleStringParam(req.body.name);
             let stateId: string = handleStringParam(req.body.state_id);
-            
-            if(!name || !stateId) {
+
+            if(!stateId) {
                 return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
             }
 
