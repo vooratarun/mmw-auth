@@ -16,4 +16,6 @@ routerV1.post("/update-onboarding", authHandler.verifyToken, authController.upda
 
 routerV1.get("/onboarding-data", authController.getOnboardingData);
 
+routerV1.post("/resend-otp", authController.login);
+
 export default routerV1;
