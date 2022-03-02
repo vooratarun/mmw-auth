@@ -1,13 +1,16 @@
 "use strict";
 // Interfaces
-import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {UserInterface, OnboardingInterface} from "../typescript_helpers/interfaces/userInterfaces";
 import {StateInterface} from '../typescript_helpers/interfaces/stateInterface';
+import * as ei from "../typescript_helpers/interfaces/express";
 import User from "../models/User";
 import State from '../models/State';
 import RedisService from "./redisService";
 import redisKeys from "../utils/redisKeys";
 import config from "../config/config";
 import jwt from 'jsonwebtoken';
+import {hitAPI} from '../utils/helper';
+import APIS from '../utils/apis';
 
 class AuthService {
     async login(mobileNo: string): Promise<any> {
@@ -94,9 +97,9 @@ class AuthService {
         return token;
     }
 
-    async updateOnboardingData(id: string, name: string, stateId: string): Promise<any> {
+    async updateOnboardingData(id: string, onBoardingData: OnboardingInterface): Promise<any> {
         try {
-            let users = await new User().where({id}).save({name, state_id: stateId}, {patch: true});
+            let users = await new User().where({id}).save(onBoardingData, {patch: true});
             const usersJson: UserInterface = users.toJSON();
             return usersJson;           
         }
@@ -112,6 +115,16 @@ class AuthService {
             return statesJson;           
         }
         catch(err) {
+            throw err;
+        }
+    }
+
+    async createUserWallet(req: ei.Request): Promise<any> {
+        try {
+            const url = `${config.paymentServiceBaseUrl}${APIS.createUserWallet}`;
+            await hitAPI(url, 'POST', null, req.headers.authorization);
+            return true;
+        } catch(err) {
             throw err;
         }
     }

@@ -6,7 +6,7 @@ import profileService from '../services/profile/profile.service';
 import { handleStringParam, generateOtp } from "../utils/helper";
 
 // Interfaces
-import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {UserInterface, OnboardingInterface} from "../typescript_helpers/interfaces/userInterfaces";
 
 class AuthController {
     async login(req: ei.Request, res: ei.Response): Promise<void> {
@@ -60,13 +60,23 @@ class AuthController {
         try {
             let name: string = handleStringParam(req.body.name);
             let stateId: string = handleStringParam(req.body.state_id);
+            let deviceToken: string = handleStringParam(req.body.device_token);
 
-            if(!stateId) {
+            if(!stateId || !deviceToken) {
                 return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
             }
 
-            await authService.updateOnboardingData(req.decoded.id, name, stateId);
+            const onBoardingData: OnboardingInterface = {
+                state_id: stateId,
+                device_token: deviceToken
+            }
+            if(name) {
+                onBoardingData.name = name
+            }
+            await authService.updateOnboardingData(req.decoded.id, onBoardingData);
 
+            //create user wallet
+            await authService.createUserWallet(req);
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {

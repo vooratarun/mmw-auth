@@ -13,7 +13,8 @@ let config: configObj = {
             db: 0,
             maxRetriesPerRequest: 100
         },
-        redisOtpExpiry: 60 * 3 // 3 minutes
+        redisOtpExpiry: 60 * 3, // 3 minutes,
+        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/'
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",

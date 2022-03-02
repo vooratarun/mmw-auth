@@ -1,3 +1,6 @@
+import axios from 'axios';
+import {Method} from '../typescript_helpers/interfaces/axiosInterface';
+
 export function safeParse(data: any) {
     try {
         return JSON.parse(data);
@@ -32,4 +35,20 @@ export function generateOtp(): string {
     // return OTP;
 
     return '1111';
+}
+
+export async function hitAPI(url: string, method:Method, body: Object, token: string = null) {
+    try {
+        const response = await axios({
+          url: `${url}`,
+          method,
+          data: body,
+          headers: {
+            Authorization: token
+          }
+        });
+        return response.data;
+      } catch(err) {
+        return Promise.reject(err?.response?.data ?? err);
+      }
 }

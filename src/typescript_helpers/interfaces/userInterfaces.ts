@@ -6,3 +6,9 @@ export interface UserInterface {
     createdAt ?: string,
     updatedAt ?: string
 }
+
+export interface OnboardingInterface {
+    name?: string,
+    state_id: string,
+    device_token: string
+}
