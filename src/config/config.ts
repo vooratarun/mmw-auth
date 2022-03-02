@@ -26,7 +26,8 @@ let config: configObj = {
             maxRetriesPerRequest: 100,
             password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
         },
-        redisOtpExpiry: 60 * 3 // 3 minutes
+        redisOtpExpiry: 60 * 3, // 3 minutes
+        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/'
     },
     "production": (function makeStringifiedJsonAsJson() {
         let configObj: any = {};
