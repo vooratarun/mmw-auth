@@ -25,7 +25,7 @@ export function handleStringParam(value: any): string {
 }
 
 export function generateOtp(): string {
-    // Declare a digits variable 
+    // Declare a digits variable
     // which stores all digits
     // let digits = '0123456789';
     // let OTP = '';
@@ -49,6 +49,7 @@ export async function hitAPI(url: string, method:Method, body: Object, token: st
         });
         return response.data;
       } catch(err) {
+        console.log(err);
         return Promise.reject(err?.response?.data ?? err);
       }
 }
