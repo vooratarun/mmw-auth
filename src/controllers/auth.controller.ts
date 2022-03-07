@@ -28,6 +28,7 @@ class AuthController {
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
                 const user = await profileService.getUserById(id);
+				await authService.insertLoginTime(user.id);
                 const authToken = authService.generateAuthToken(id);
 
                 const response = {

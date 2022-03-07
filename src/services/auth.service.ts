@@ -5,6 +5,7 @@ import {StateInterface} from '../typescript_helpers/interfaces/stateInterface';
 import * as ei from "../typescript_helpers/interfaces/express";
 import User from "../models/User";
 import State from '../models/State';
+import UserLogins from '../models/UserLogin';
 import RedisService from "./redisService";
 import redisKeys from "../utils/redisKeys";
 import config from "../config/config";
@@ -124,6 +125,15 @@ class AuthService {
             const url = `${config.paymentServiceBaseUrl}${APIS.createUserWallet}`;
             await hitAPI(url, 'POST', null, req.headers.authorization);
             return true;
+        } catch(err) {
+            throw err;
+        }
+    }
+
+	async insertLoginTime(userId: string): Promise<any> {
+        try {
+            let user = await new UserLogins({user_id: userId}).save();
+            return user.toJSON();
         } catch(err) {
             throw err;
         }
