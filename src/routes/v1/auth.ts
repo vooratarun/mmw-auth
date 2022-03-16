@@ -18,4 +18,6 @@ routerV1.get("/onboarding-data", authController.getOnboardingData);
 
 routerV1.post("/resend-otp", authController.login);
 
+routerV1.post("/opened-at", authHandler.verifyToken, authController.openedAt);
+
 export default routerV1;

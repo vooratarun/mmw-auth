@@ -84,6 +84,15 @@ class AuthController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
         }
     }
+
+	async openedAt(req: ei.Request, res: ei.Response): Promise<void> {
+		try {
+			await authService.insertUpdateTime(req.decoded.id);
+			successHandler(statusCode.SUCCESS.message, {}, req, res);
+		} catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+        }
+	}
 }
 
 export default new AuthController();

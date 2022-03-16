@@ -132,7 +132,16 @@ class AuthService {
 
 	async insertLoginTime(userId: string): Promise<any> {
         try {
-            let user = await new UserLogins({user_id: userId}).save();
+            let user = await new UserLogins({user_id: userId, login_at: new Date()}).save();
+            return user.toJSON();
+        } catch(err) {
+            throw err;
+        }
+    }
+
+	async insertUpdateTime(userId: string): Promise<any> {
+        try {
+            let user = await new UserLogins({user_id: userId, open_at: new Date()}).save();
             return user.toJSON();
         } catch(err) {
             throw err;
