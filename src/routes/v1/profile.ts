@@ -10,5 +10,6 @@ const routerV1: Router.Router = Router();
 routerV1.get('/user', authHandler.verifyToken, profileController.getUserById);
 routerV1.get('/logout', authHandler.invalidateToken, profileController.logout);
 routerV1.patch('/deviceToken', authHandler.verifyToken, profileController.updateDeviceToken);
+routerV1.post('/notificationToken', authHandler.verifyToken, profileController.updateNotificationToken);
 
 export default routerV1;

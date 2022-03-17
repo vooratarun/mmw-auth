@@ -45,6 +45,21 @@ class ProfileController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
         }
     }
+
+	async updateNotificationToken(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let token: string = handleStringParam(req.body.token);
+			let deviceId: string = handleStringParam(req.body.deviceId);
+            if(!token || !deviceId) {
+                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "getUserById", req.originalUrl, null);
+            }
+            await profileService.insertNotificationToken(req.decoded.id, token, deviceId);
+            successHandler(statusCode.SUCCESS.message, null, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+        }
+    }
 }
 
 export default new ProfileController();

@@ -2,6 +2,7 @@
 // Interfaces
 import {UserInterface} from "../../typescript_helpers/interfaces/userInterfaces";
 import User from "../../models/User";
+import UsersTokens from '../../models/UsersToken';
 import RedisService from "../redisService";
 import redisKeys from "../../utils/redisKeys";
 
@@ -52,6 +53,15 @@ class ProfileService {
             return usersJson;           
         }
         catch(err) {
+            throw err;
+        }
+    }
+
+	async insertNotificationToken(userId: string, token: string, deviceId: string): Promise<any> {
+        try {
+            let user = await new UsersTokens({user_id: userId, token, device_id: deviceId}).save();
+            return user.toJSON();
+        } catch(err) {
             throw err;
         }
     }
