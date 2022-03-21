@@ -69,8 +69,14 @@ class AuthService {
         }
     }
 
-    async storeUserOtp(userId: string, otp: string) {
+    async storeUserOtp(userId: string, otp: string, mobileNo: string) {
         try {
+			const url = `${config.notificationServiceBaseUrl}${APIS.sendOTP}`;
+			const otpBody = {
+				mobile_no: mobileNo,
+				otp
+			}
+            await hitAPI(url, 'POST', otpBody);
             const otpKey = redisKeys.usersOtp(userId);
             await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
         } catch(err) {

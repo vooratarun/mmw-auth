@@ -13,7 +13,7 @@ class AuthController {
         try {
             let mobileNo: string = handleStringParam(req.body.mobile_no);
             const user: UserInterface = await authService.login(mobileNo);
-            await authService.storeUserOtp(user.id, generateOtp());
+            await authService.storeUserOtp(user.id, generateOtp(), mobileNo);
             successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
         }
         catch(err) {

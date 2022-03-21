@@ -60,6 +60,20 @@ class ProfileController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
         }
     }
+
+	async updateProfile(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let name: string = handleStringParam(req.body.name);
+            if(!name) {
+                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
+            }
+            await profileService.updateProfile(req.decoded.id, {name});
+            successHandler(statusCode.SUCCESS.message, null, req, res);
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+        }
+	}
 }
 
 export default new ProfileController();

@@ -66,6 +66,17 @@ class ProfileService {
         }
     }
 
+	async updateProfile(id: string, body: Object): Promise<any> {
+        try {
+            let users = await new User().where({id}).save(body, {patch: true});
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;           
+        }
+        catch(err) {
+            throw err;
+        }
+    }
+
 }
 
 export default new ProfileService();

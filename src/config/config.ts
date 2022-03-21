@@ -14,7 +14,8 @@ let config: configObj = {
             maxRetriesPerRequest: 100
         },
         redisOtpExpiry: 60 * 3, // 3 minutes,
-        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/'
+        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -27,7 +28,8 @@ let config: configObj = {
             password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
-        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/'
+        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
     },
     "production": (function makeStringifiedJsonAsJson() {
         let configObj: any = {};

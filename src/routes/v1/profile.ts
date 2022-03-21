@@ -11,5 +11,6 @@ routerV1.get('/user', authHandler.verifyToken, profileController.getUserById);
 routerV1.get('/logout', authHandler.invalidateToken, profileController.logout);
 routerV1.patch('/deviceToken', authHandler.verifyToken, profileController.updateDeviceToken);
 routerV1.post('/notificationToken', authHandler.verifyToken, profileController.updateNotificationToken);
+routerV1.put('/', authHandler.verifyToken, profileController.updateProfile);
 
 export default routerV1;

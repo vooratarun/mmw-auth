@@ -27,14 +27,12 @@ export function handleStringParam(value: any): string {
 export function generateOtp(): string {
     // Declare a digits variable
     // which stores all digits
-    // let digits = '0123456789';
-    // let OTP = '';
-    // for (let i = 0; i < 6; i++ ) {
-    //     OTP += digits[Math.floor(Math.random() * 10)];
-    // }
-    // return OTP;
-
-    return '1111';
+    let digits = '0123456789';
+    let OTP = '';
+    for (let i = 0; i < 4; i++ ) {
+        OTP += digits[Math.floor(Math.random() * 10)];
+    }
+    return OTP;
 }
 
 export async function hitAPI(url: string, method:Method, body: Object, token: string = null) {
