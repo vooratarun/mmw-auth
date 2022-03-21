@@ -76,7 +76,7 @@ class AuthService {
 				mobile_no: mobileNo,
 				otp
 			}
-            await hitAPI(url, 'POST', otpBody);
+            // await hitAPI(url, 'POST', otpBody);
             const otpKey = redisKeys.usersOtp(userId);
             await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
         } catch(err) {
