@@ -16,7 +16,7 @@ class ProfileController {
             let id: string = req.decoded.id;
 
             let data: UserInterface = await profileService.getUserById(id) || {};
-            successHandler(statusCode.SUCCESS.message, {id: data.id, mobile_no: data.mobile_no}, req, res);
+            successHandler(statusCode.SUCCESS.message, {id: data.id, mobile_no: data.mobile_no, name: data.name}, req, res);
         }
         catch(err) {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
