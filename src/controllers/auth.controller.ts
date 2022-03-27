@@ -17,7 +17,7 @@ class AuthController {
             successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "login", req.originalUrl, err);
         }
     }
 
@@ -42,7 +42,7 @@ class AuthController {
             }
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "loginVerify", req.originalUrl, err);
         }
     }
 
@@ -53,7 +53,7 @@ class AuthController {
             successHandler(statusCode.SUCCESS.message, {states: data}, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getOnboardingData", req.originalUrl, err);
         }
     }
 
@@ -64,7 +64,7 @@ class AuthController {
             let deviceToken: string = handleStringParam(req.body.device_token);
 
             if(!stateId || !deviceToken) {
-                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
+                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
             }
 
             const onBoardingData: OnboardingInterface = {
@@ -81,7 +81,7 @@ class AuthController {
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateOnboardingData", req.originalUrl, err);
         }
     }
 
@@ -90,7 +90,7 @@ class AuthController {
 			await authService.insertUpdateTime(req.decoded.id);
 			successHandler(statusCode.SUCCESS.message, {}, req, res);
 		} catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "sendMail", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "openedAt", req.originalUrl, err);
         }
 	}
 }

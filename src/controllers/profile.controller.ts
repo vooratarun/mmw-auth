@@ -28,7 +28,7 @@ class ProfileController {
             successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "logout", req.originalUrl, err);
         }
     }
 
@@ -36,13 +36,13 @@ class ProfileController {
         try {
             let deviceToken: string = handleStringParam(req.body.deviceToken);
             if(!deviceToken) {
-                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "getUserById", req.originalUrl, null);
+                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "updateDeviceToken", req.originalUrl, null);
             }
             await profileService.updateDeviceToken(req.decoded.id, deviceToken);
             successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateDeviceToken", req.originalUrl, err);
         }
     }
 
@@ -51,13 +51,13 @@ class ProfileController {
             let token: string = handleStringParam(req.body.token);
 			let deviceId: string = handleStringParam(req.body.deviceId);
             if(!token || !deviceId) {
-                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "getUserById", req.originalUrl, null);
+                return logErrorAndSendToErrHandler(req, statusCode.DEVICE_TOKEN_REQUIRED.code, statusCode.DEVICE_TOKEN_REQUIRED.message, res, "updateNotificationToken", req.originalUrl, null);
             }
             await profileService.insertNotificationToken(req.decoded.id, token, deviceId);
             successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateNotificationToken", req.originalUrl, err);
         }
     }
 
@@ -65,13 +65,13 @@ class ProfileController {
         try {
             let name: string = handleStringParam(req.body.name);
             if(!name) {
-                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "getUserById", req.originalUrl, null);
+                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateProfile", req.originalUrl, null);
             }
             await profileService.updateProfile(req.decoded.id, {name});
             successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "getUserById", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateProfile", req.originalUrl, err);
         }
 	}
 }
