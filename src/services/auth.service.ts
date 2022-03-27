@@ -28,10 +28,10 @@ class AuthService {
     }
     async getUsers(): Promise<any[]> {
         try {
-            
+
             let users = await User.fetchAll();
             const usersJson: UserInterface[] = users.toJSON();
-            return usersJson;           
+            return usersJson;
         }
         catch(err) {
             throw err;
@@ -51,7 +51,7 @@ class AuthService {
         try {
             let users = await new User().where({id}).fetch();;
             const usersJson: UserInterface = users.toJSON();
-            return usersJson;           
+            return usersJson;
         }
         catch(err) {
             throw err;
@@ -62,7 +62,7 @@ class AuthService {
         try {
             let users = await new User().where({mobile_no: mobile}).fetch();;
             const usersJson: UserInterface = users.toJSON();
-            return usersJson;           
+            return usersJson;
         }
         catch(err) {
             return null;
@@ -76,7 +76,7 @@ class AuthService {
 				mobile_no: mobileNo,
 				otp
 			}
-            // await hitAPI(url, 'POST', otpBody);
+			await hitAPI(url, 'POST', otpBody);
             const otpKey = redisKeys.usersOtp(userId);
             await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
         } catch(err) {
@@ -108,7 +108,7 @@ class AuthService {
         try {
             let users = await new User().where({id}).save(onBoardingData, {patch: true});
             const usersJson: UserInterface = users.toJSON();
-            return usersJson;           
+            return usersJson;
         }
         catch(err) {
             throw err;
@@ -119,7 +119,7 @@ class AuthService {
         try {
             let users = await new State().fetchAll({columns: ['id', 'name']});
             const statesJson: StateInterface[] = users.toJSON();
-            return statesJson;           
+            return statesJson;
         }
         catch(err) {
             throw err;
