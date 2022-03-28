@@ -69,7 +69,8 @@ class AuthController {
 
             const onBoardingData: OnboardingInterface = {
                 state_id: stateId,
-                device_token: deviceToken
+                device_token: deviceToken,
+				show_onboarding: false
             }
             if(name) {
                 onBoardingData.name = name

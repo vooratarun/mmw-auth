@@ -132,7 +132,8 @@ class AuthService {
             await hitAPI(url, 'POST', null, req.headers.authorization);
             return true;
         } catch(err) {
-            throw err;
+            console.error(err);
+			return true;
         }
     }
 
