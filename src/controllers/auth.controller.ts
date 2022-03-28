@@ -86,6 +86,7 @@ class AuthController {
         }
     }
 
+
 	async openedAt(req: ei.Request, res: ei.Response): Promise<void> {
 		try {
 			await authService.insertUpdateTime(req.decoded.id);
