@@ -32,7 +32,7 @@ export function generateOtp(): string {
     for (let i = 0; i < 4; i++ ) {
         OTP += digits[Math.floor(Math.random() * 10)];
     }
-    return '1111';//OTP;
+    return OTP;
 }
 
 export async function hitAPI(url: string, method:Method, body: Object, token: string = null) {
