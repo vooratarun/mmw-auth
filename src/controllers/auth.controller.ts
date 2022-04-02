@@ -95,6 +95,19 @@ class AuthController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "openedAt", req.originalUrl, err);
         }
 	}
+
+	async optInForInvitation(req: ei.Request, res: ei.Response): Promise<void> {
+		try {
+			let mobileNumber: string = handleStringParam(req.body.mobileNumber);
+			if(!mobileNumber) {
+                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
+            }
+			await authService.insertInvitation(mobileNumber);
+			successHandler(statusCode.SUCCESS.message, {}, req, res);
+		} catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "openedAt", req.originalUrl, err);
+        }
+	}
 }
 
 export default new AuthController();

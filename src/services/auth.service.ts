@@ -6,6 +6,7 @@ import * as ei from "../typescript_helpers/interfaces/express";
 import User from "../models/User";
 import State from '../models/State';
 import UserLogins from '../models/UserLogin';
+import UsersInvitation from '../models/UserInvitation';
 import RedisService from "./redisService";
 import redisKeys from "../utils/redisKeys";
 import config from "../config/config";
@@ -60,7 +61,7 @@ class AuthService {
 
     async getUserByMobile(mobile: string): Promise<any> {
         try {
-            let users = await new User().where({mobile_no: mobile}).fetch();;
+            let users = await new User().where({mobile_no: mobile}).fetch();
             const usersJson: UserInterface = users.toJSON();
             return usersJson;
         }
@@ -150,6 +151,17 @@ class AuthService {
         try {
             let user = await new UserLogins({user_id: userId, open_at: new Date()}).save();
             return user.toJSON();
+        } catch(err) {
+            throw err;
+        }
+    }
+
+	async insertInvitation(mobileNumber: string): Promise<any> {
+        try {
+			let isAlreadyInvited = await new UsersInvitation().where({mobile_number: mobileNumber}).fetchAll();
+			if(isAlreadyInvited.length) return true;
+			await new UsersInvitation({mobile_number: mobileNumber}).save();
+            return true;
         } catch(err) {
             throw err;
         }

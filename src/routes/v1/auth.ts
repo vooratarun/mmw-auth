@@ -20,4 +20,6 @@ routerV1.post("/resend-otp", authController.login);
 
 routerV1.post("/opened-at", authHandler.verifyToken, authController.openedAt);
 
+routerV1.post("/optInForInvitation", authController.optInForInvitation);
+
 export default routerV1;
