@@ -31,22 +31,20 @@ let config: configObj = {
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
     },
-    "production": (function makeStringifiedJsonAsJson() {
-        let configObj: any = {};
-        function convertToJson(value: any) {
-            try {
-                let tempVal = JSON.parse(value);
-                return tempVal;
-            }
-            catch (err) {
-                return value;
-            }
-        }
-        for (let key in process.env) {
-            configObj[key] = convertToJson(process.env[key]);
-        }
-        return configObj;
-    }())
-}
+    "production": {
+        auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
+        port: process.env.PORT || 3000,
+        redisConnection: {
+            port: 12577,
+            host: 'redis-12577.c212.ap-south-1-1.ec2.cloud.redislabs.com',
+            db: 0,
+            maxRetriesPerRequest: 100,
+            password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
+        },
+        redisOtpExpiry: 60 * 3, // 3 minutes
+        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
+        notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+    }
+};
 
 export default config[env];
