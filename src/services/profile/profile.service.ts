@@ -59,8 +59,13 @@ class ProfileService {
 
 	async insertNotificationToken(userId: string, token: string, deviceId: string): Promise<any> {
         try {
-            let user = await new UsersTokens({user_id: userId, token, device_id: deviceId}).save();
-            return user.toJSON();
+			let isTokenExists = await new UsersTokens().where({user_id: userId, device_id: deviceId}).fetchAll();
+			if(isTokenExists.length) {
+				await new UsersTokens().where({user_id: userId, device_id: deviceId}).save({token}, {patch: true});
+			} else {
+				await new UsersTokens({user_id: userId, token, device_id: deviceId}).save();
+			}
+            return true;
         } catch(err) {
             throw err;
         }
