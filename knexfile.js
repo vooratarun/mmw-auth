@@ -42,16 +42,14 @@ module.exports = {
   production: {
     client: 'postgresql',
     connection: {
-      database: 'my_db',
-      user:     'username',
-      password: 'password'
+      host: '34.93.214.114',
+      database: 'mmw',
+      user:     'postgres',
+      password: 'akc49HejLNo6Iafc'
     },
     pool: {
       min: 2,
       max: 10
-    },
-    migrations: {
-      tableName: 'knex_migrations'
     }
   }
 
