@@ -63,17 +63,23 @@ class AuthController {
             let stateId: string = handleStringParam(req.body.state_id);
             let deviceToken: string = handleStringParam(req.body.device_token);
 
-            if(!stateId || !deviceToken) {
-                return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
-            }
+            // if(!stateId || !deviceToken) {
+            //     return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
+            // }
 
             const onBoardingData: OnboardingInterface = {
-                state_id: stateId,
-                device_token: deviceToken,
 				show_onboarding: false
             }
             if(name) {
                 onBoardingData.name = name
+            }
+
+			if(stateId) {
+                onBoardingData.state_id = stateId
+            }
+
+			if(deviceToken) {
+                onBoardingData.device_token = deviceToken
             }
             await authService.updateOnboardingData(req.decoded.id, onBoardingData);
 
