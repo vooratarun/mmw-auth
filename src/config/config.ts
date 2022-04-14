@@ -35,11 +35,11 @@ let config: configObj = {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
         port: process.env.PORT || 3000,
         redisConnection: {
-            port: 12577,
-            host: 'redis-12577.c212.ap-south-1-1.ec2.cloud.redislabs.com',
+            port: 10764,
+            host: 'redis-10764.c212.ap-south-1-1.ec2.cloud.redislabs.com',
             db: 0,
             maxRetriesPerRequest: 100,
-            password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
+            password: "JcXbaOqVjfj7xYKiDdeNaFtBtWifRRfK"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
