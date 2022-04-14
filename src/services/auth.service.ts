@@ -134,7 +134,7 @@ class AuthService {
             return true;
         } catch(err) {
             console.error(err);
-			return true;
+			throw err;
         }
     }
 

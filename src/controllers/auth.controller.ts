@@ -88,6 +88,11 @@ class AuthController {
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
+            const onBoardingData: OnboardingInterface = {
+                show_onboarding: true
+            };
+
+            await authService.updateOnboardingData(req.decoded.id, onBoardingData);
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateOnboardingData", req.originalUrl, err);
         }
     }
