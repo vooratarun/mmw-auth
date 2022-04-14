@@ -32,7 +32,7 @@ let config: configObj = {
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
     },
     "production": {
-        auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
+        auth_secret_key: "crlzX2vWoFSwvwLRatBbVczDiRUZ7M8a",
         port: process.env.PORT || 3000,
         redisConnection: {
             port: 10764,
