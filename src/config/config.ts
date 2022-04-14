@@ -42,8 +42,8 @@ let config: configObj = {
             password: "JcXbaOqVjfj7xYKiDdeNaFtBtWifRRfK"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
-        paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-        notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+        paymentServiceBaseUrl: 'https://mmw-payment-prod-75xfeha6ha-el.a.run.app/ps/',
+        notificationServiceBaseUrl: 'https://mmw-notify-prod-75xfeha6ha-el.a.run.app/notification/'
     }
 };
 
