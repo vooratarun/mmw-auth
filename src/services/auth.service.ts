@@ -161,6 +161,14 @@ class AuthService {
 			let isAlreadyInvited = await new UsersInvitation().where({mobile_number: mobileNumber}).fetchAll();
 			if(isAlreadyInvited.length) return true;
 			await new UsersInvitation({mobile_number: mobileNumber}).save();
+
+			const url = `${config.notificationServiceBaseUrl}${APIS.sendSMS}`;
+			const smsBody = {
+				mobile_no: mobileNumber,
+				message: config.appDownloadSMS
+			}
+			await hitAPI(url, 'POST', smsBody);
+
             return true;
         } catch(err) {
             throw err;
