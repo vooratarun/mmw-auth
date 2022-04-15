@@ -15,7 +15,8 @@ let config: configObj = {
         },
         redisOtpExpiry: 60 * 3, // 3 minutes,
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
+		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT'
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -29,7 +30,8 @@ let config: configObj = {
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
+		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT'
     },
     "production": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -43,7 +45,8 @@ let config: configObj = {
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-        notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+        notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
+		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT'
     }
 };
 
