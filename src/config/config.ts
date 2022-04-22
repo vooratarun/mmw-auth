@@ -15,7 +15,13 @@ let config: configObj = {
         },
         redisOtpExpiry: 60 * 3, // 3 minutes,
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
+        referralKeyLength: 15,
+        mmwSiteUrl: 'https://www.makemywin.com/',
+        maxCreditsAlllowed: 1000,
+        referralBonus: 5,
+        referredUserBonus: 10,
+        minDepositForReferral: 100
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -29,7 +35,13 @@ let config: configObj = {
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
-		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/'
+		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
+        referralKeyLength: 15,
+        mmwSiteUrl: 'https://www.makemywin.com/',
+        maxCreditsAlllowed: 1000,
+        referralBonus: 5,
+        referredUserBonus: 10,
+        minDepositForReferral: 100
     },
     "production": (function makeStringifiedJsonAsJson() {
         let configObj: any = {};
