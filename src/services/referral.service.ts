@@ -12,9 +12,21 @@ import profileService from "./profile/profile.service";
 import redisKeys from "../utils/redisKeys";
 
 class ReferralService {
+
+    getReferralConstants(): any {
+        const referralConstants = {
+            maxCreditsAlllowed: config.maxCreditsAlllowed,
+            referralBonus: config.referralBonus,
+            referredUserBonus: config.referredUserBonus,
+            minDepositForReferral: config.minDepositForReferral
+        };
+        return referralConstants;
+    }
+
     async getReferralDetails(userId: string): Promise<any> {
         try {
             // Get from redis first
+            RedisService.deleteKey(redisKeys.userReferral(userId));
             let referralDetailsFromRedis: any = await RedisService.getKey(redisKeys.userReferral(userId));
             if(referralDetailsFromRedis) {
                 referralDetailsFromRedis = JSON.parse(referralDetailsFromRedis);
@@ -23,8 +35,8 @@ class ReferralService {
             //If not present in redis get it from database then store in redis and sent it back to the user
             let referrals = await this.getMyReferrals(userId);
             let user = await profileService.getUserById(userId);
-
-            let referralDetails = { referralKey: user.referral_key,  referrals };
+            let referralUrl = config.mmwSiteUrl+user.referral_key;
+            let referralDetails = { referralUrl, referrals };
 
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;           
@@ -39,7 +51,14 @@ class ReferralService {
         try {
             let userReferral = await new Referral().where({referral_id : userId}).fetchAll();
             let referrals: ReferralInterface[] = userReferral.toJSON();
-            return referrals;
+            let referralList = [];
+            referrals.forEach(async (referral: any) => {
+                let user  = await profileService.getUserById(referral.user_id);
+                let displayName = user.name ? user.name : user.username;
+                let data = { status : referral.user_status, name : displayName, credits: referral.referral_credits };
+                referralList.push(data);
+            });
+            return referralList;
         } catch(err) {
             console.log(err);
             return [];
@@ -93,10 +112,9 @@ class ReferralService {
     //     }
     // }
 
-    async addReferralJoin(mobile: string, referralKey: string) {
+    async addReferralJoin(userJson: any, referralKey: string) {
         try {
             let referralUser = await authService.getUserByReferralKey(referralKey);
-            let userJson = await authService.getUserByMobile(mobile);
             if(userJson.id === referralUser.id || userJson == null || await this.isAlreadyReferred(userJson.id)) {
                 return false;
             }
@@ -122,7 +140,7 @@ class ReferralService {
             if(referral == null) {
                 return;
             }
-            if(amount && amount >= config.minDepositForReferral && referral.user_status == 'INSTALLED') {
+            if(amount && amount >= config.minDepositForReferral && (referral.user_status == 'INSTALLED' || referral.user_status == 'DEPOSIT_PENDING')) {
                 const creditSum = await new Referral().where({referral_id : referral.referral_id}).sumReferralCredits();
                 let sum = creditSum[0].sum;
                 if(sum < config.maxCreditsAlllowed) {
@@ -134,6 +152,10 @@ class ReferralService {
                     //TODO : 2 API calls
                     RedisService.deleteKey(redisKeys.userReferral(referral.referral_id));
                 }
+            } else if (amount && amount < config.minDepositForReferral && referral.user_status == 'INSTALLED') {
+                await new Referral().where({id: referral.id}).save({
+                    user_status: 'DEPOSIT_PENDING'
+                },{patch: true});
             }
             return true;
         } catch(err) {

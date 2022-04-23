@@ -50,7 +50,7 @@ app.get('/auth/hello', (req: ei.Request, res: ei.Response) => {
 
 app.use('/auth/v1', v1);
 
-app.post("/referral/:referralKey", referralController.addReferralLogin);
+app.get('/getReferralConstants', referralController.getReferralConstants);
 
 app.get("/:referralKey", async (req: ei.Request, res: ei.Response) => {
     if(await referralService.isValidReferralKey(req.params.referralKey)) {
