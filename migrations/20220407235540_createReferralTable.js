@@ -9,8 +9,8 @@ exports.up = function(knex) {
 			table.string('user_id').references('id').inTable('users');
 			table.string('user_status');
 			table.boolean('deleted').defaultTo(false);
-			table.number('user_credits').defaultTo(0);
-			table.number('referral_credits').defaultTo(0);
+			table.integer('user_credits').defaultTo(0);
+			table.integer('referral_credits').defaultTo(0);
 		}),
 		knex.schema.alterTable('users', function (table) {
 			table.string('referral_key');
