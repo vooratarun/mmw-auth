@@ -15,7 +15,7 @@ class ReferralService {
 
     getReferralConstants(): any {
         const referralConstants = {
-            maxCreditsAlllowed: config.maxCreditsAlllowed,
+            maxCreditsAllowed: config.maxCreditsAllowed,
             referralBonus: config.referralBonus,
             referredUserBonus: config.referredUserBonus,
             minDepositForReferral: config.minDepositForReferral
@@ -143,7 +143,7 @@ class ReferralService {
             if(amount && amount >= config.minDepositForReferral && (referral.user_status == 'INSTALLED' || referral.user_status == 'DEPOSIT_PENDING')) {
                 const creditSum = await new Referral().where({referral_id : referral.referral_id}).sumReferralCredits();
                 let sum = creditSum[0].sum;
-                if(sum < config.maxCreditsAlllowed) {
+                if(sum < config.maxCreditsAllowed) {
                     await new Referral().where({id: referral.id}).save({
                         user_credits: config.referredUserBonus, 
                         referral_credits: config.referralBonus,
