@@ -35,7 +35,7 @@ class AuthController {
                 const authToken = authService.generateAuthToken(id);
                 if(referralKey) {
                     //validate and add referral entry asynchronously
-                    referralService.addReferralJoin(user, referralKey);
+                    await referralService.addReferralJoin(user, referralKey);
                 }
                 const response = {
                     id: user.id,

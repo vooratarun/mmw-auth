@@ -39,7 +39,7 @@ class ReferralService {
             let referralDetails = { referralUrl, referrals };
 
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
-            return referralDetails;           
+            return referralDetails;
         }
         catch(err) {
             console.log(err);
@@ -106,7 +106,7 @@ class ReferralService {
     //         let referralEntry = await new Referral().where({user_id : userId}).fetch();
     //         let referral: ReferralInterface = referralEntry.toJSON();
     //         referral.user_status = status;
-            
+
     //     } catch(err) {
     //         throw err;
     //     }
@@ -130,7 +130,8 @@ class ReferralService {
             let referral = await new Referral(referralJson).save();
             return true;
         } catch(err) {
-            throw err;
+            console.log(err);
+            return false;
         }
     }
 
@@ -145,7 +146,7 @@ class ReferralService {
                 let sum = creditSum[0].sum;
                 if(sum < config.maxCreditsAllowed) {
                     await new Referral().where({id: referral.id}).save({
-                        user_credits: config.referredUserBonus, 
+                        user_credits: config.referredUserBonus,
                         referral_credits: config.referralBonus,
                         user_status: 'DEPOSITED'
                     },{patch: true});
