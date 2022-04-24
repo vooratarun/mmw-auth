@@ -18,7 +18,7 @@ let config: configObj = {
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 15,
         mmwSiteUrl: 'https://www.makemywin.com/',
-        maxCreditsAlllowed: 1000,
+        maxCreditsAllowed: 1000,
         referralBonus: 5,
         referredUserBonus: 10,
         minDepositForReferral: 100
@@ -38,7 +38,7 @@ let config: configObj = {
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 15,
         mmwSiteUrl: 'https://www.makemywin.com/',
-        maxCreditsAlllowed: 1000,
+        maxCreditsAllowed: 1000,
         referralBonus: 5,
         referredUserBonus: 10,
         minDepositForReferral: 100
