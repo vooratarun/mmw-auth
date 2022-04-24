@@ -33,7 +33,7 @@ export function generateOtp(): string {
         OTP += digits[Math.floor(Math.random() * 10)];
     }
 
-  //  OTP = "1111";
+    OTP = "1111";
     return OTP;
 }
 
