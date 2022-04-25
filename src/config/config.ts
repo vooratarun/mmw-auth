@@ -21,7 +21,10 @@ let config: configObj = {
         maxCreditsAllowed: 1000,
         referralBonus: 5,
         referredUserBonus: 10,
-        minDepositForReferral: 100
+        minDepositForReferral: 100,
+        bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
+        logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
+        shareText:  "Hey! Check out this awesome app that has highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Use my referral code {referralKey} to signup on MakeMyWin and get 100% cashback off on your first cash deposit.\nDownload the app: {referralLink}"
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -37,11 +40,14 @@ let config: configObj = {
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 15,
-        mmwSiteUrl: 'https://www.makemywin.com/',
+        mmwSiteUrl: 'http://3.111.140.16:3000/',
         maxCreditsAllowed: 1000,
         referralBonus: 5,
         referredUserBonus: 10,
-        minDepositForReferral: 100
+        minDepositForReferral: 100,
+        bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
+        logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
+        shareText:  "Hey! Check out this awesome app that has highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Use my referral code {referralKey} to signup on MakeMyWin and get 100% cashback off on your first cash deposit.\nDownload the app: {referralLink}"
     },
     "production": {
         auth_secret_key: "crlzX2vWoFSwvwLRatBbVczDiRUZ7M8a",

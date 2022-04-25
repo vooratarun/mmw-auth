@@ -36,8 +36,13 @@ class ReferralService {
             let referrals = await this.getMyReferrals(userId);
             let user = await profileService.getUserById(userId);
             let referralUrl = config.mmwSiteUrl+user.referral_key;
+            let bannerUrl = config.bannerUrl;
             let constants = this.getReferralConstants();
-            let referralDetails = { referralUrl, referrals, constants };
+            let imageUrl = config.logoUrl;
+            let text = config.shareText.replace('{referralKey}', user.referral_key).replace('{referralLink}', referralUrl);
+            let shareMessage = { text, imageUrl };
+            
+            let referralDetails = { referralUrl, bannerUrl, shareMessage, referrals, constants };
             
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;
