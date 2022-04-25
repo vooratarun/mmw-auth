@@ -36,8 +36,9 @@ class ReferralService {
             let referrals = await this.getMyReferrals(userId);
             let user = await profileService.getUserById(userId);
             let referralUrl = config.mmwSiteUrl+user.referral_key;
-            let referralDetails = { referralUrl, referrals };
-
+            let constants = this.getReferralConstants();
+            let referralDetails = { referralUrl, referrals, constants };
+            
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;
         }
