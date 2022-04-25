@@ -60,7 +60,7 @@ class ReferralService {
             let referralList = [];
             referrals.forEach(async (referral: any) => {
                 let user  = await profileService.getUserById(referral.user_id);
-                let displayName = user.name ? user.name : user.username;
+                let displayName = user.name && user.name != 'Optimus Prime' ? user.name : user.username;
                 let data = { status : referral.user_status, name : displayName, credits: referral.referral_credits };
                 referralList.push(data);
             });
@@ -94,7 +94,7 @@ class ReferralService {
         let maxRetryTimes = 20;
         try{
             while(maxRetryTimes > 0) {
-                let key = Array(config.referralKeyLength).fill(0).map(x => Math.random().toString(36).charAt(2)).join('');
+                let key = Array(config.referralKeyLength).fill(0).map(x => Math.random().toString(36).charAt(2)).join('').toUpperCase();
                 const user = await authService.getUserByReferralKey(key);
                 if(user == null) {
                     return key;
@@ -141,6 +141,16 @@ class ReferralService {
         }
     }
 
+    async getTotalReferralAmount(referral_id: string): Promise<any> {
+        try {
+            const creditSum = await new Referral().where({ referral_id }).sumReferralCredits();
+            return creditSum[0].sum ? creditSum[0].sum : 0;
+        } catch(err) {
+            console.log(err);
+            return null;
+        }
+    }
+
     async depositHandler(userId: string, amount: number) {
         try {
             let referral = await this.getReferralEntryByUserId(userId);
@@ -148,16 +158,18 @@ class ReferralService {
                 return;
             }
             if(amount && amount >= config.minDepositForReferral && (referral.user_status == 'INSTALLED' || referral.user_status == 'DEPOSIT_PENDING')) {
-                const creditSum = await new Referral().where({referral_id : referral.referral_id}).sumReferralCredits();
-                let sum = creditSum[0].sum;
-                if(sum < config.maxCreditsAllowed) {
-                    await new Referral().where({id: referral.id}).save({
-                        user_credits: config.referredUserBonus,
-                        referral_credits: config.referralBonus,
-                        user_status: 'DEPOSITED'
-                    },{patch: true});
-                    //TODO : 2 API calls
-                    RedisService.deleteKey(redisKeys.userReferral(referral.referral_id));
+                const referredCount = await new Referral().where({referral_id : referral.referral_id}).count();
+                if(referredCount < config.maxReferralCount) {
+                    let sum = await this.getTotalReferralAmount(referral.referral_id);
+                    if(sum < config.maxCreditsAllowed) {
+                        await new Referral().where({id: referral.id}).save({
+                            user_credits: config.referredUserBonus,
+                            referral_credits: config.referralBonus,
+                            user_status: 'DEPOSITED'
+                        },{patch: true});
+                        //TODO : 2 API calls
+                        RedisService.deleteKey(redisKeys.userReferral(referral.referral_id));
+                    }
                 }
             } else if (amount && amount < config.minDepositForReferral && referral.user_status == 'INSTALLED') {
                 await new Referral().where({id: referral.id}).save({

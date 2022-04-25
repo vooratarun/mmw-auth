@@ -19,13 +19,14 @@ let config: configObj = {
         referralKeyLength: 15,
         mmwSiteUrl: 'http://localhost:3000/',
         mmwProdUrl: 'https://www.makemywin.com/',
-        maxCreditsAllowed: 1000,
-        referralBonus: 5,
+        maxReferralCount: 200,
+        maxCreditsAllowed: 300000,
+        referralBonus: 30,
         referredUserBonus: 10,
-        minDepositForReferral: 100,
+        minDepositForReferral: 49,
         bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
         logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
-        shareText:  "Hey! Check out this awesome app that has highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Use my referral code {referralKey} to signup on MakeMyWin and get 100% cashback off on your first cash deposit.\nDownload the app: {referralLink}"
+        shareText:  "Hey! Join me in winning real money together on the best fantasy sports app MakeMyWin -  highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Click here & join using my referral link: {referralLink} to get\n- Earn 25% returns on every game in just 3 hours!!!\n- Instant Withdrawals with UPI ID - no document uploads required\n- AI-powered AutoCreate Team Creation - Create 100+ teams in just 10 mins\n- Lot of Winnings and lot of fun!!! \n- My Invite Code - {referralKey}"
     },
     "staging": {
         auth_secret_key: "zHdguH0VPpPTJzCftRZelObX",
@@ -41,15 +42,16 @@ let config: configObj = {
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 15,
-        mmwSiteUrl: 'http://3.111.140.16:3000/',
+        mmwSiteUrl: 'http://auth-staging.makemywin.com/',
         mmwProdUrl: 'https://www.makemywin.com/',
-        maxCreditsAllowed: 1000,
-        referralBonus: 5,
+        maxReferralCount: 200,
+        maxCreditsAllowed: 300000,
+        referralBonus: 30,
         referredUserBonus: 10,
-        minDepositForReferral: 100,
+        minDepositForReferral: 49,
         bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
         logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
-        shareText:  "Hey! Check out this awesome app that has highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Use my referral code {referralKey} to signup on MakeMyWin and get 100% cashback off on your first cash deposit.\nDownload the app: {referralLink}"
+        shareText:  "Hey! Join me in winning real money together on the best fantasy sports app MakeMyWin -  highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Click here & join using my referral link: {referralLink} to get\n- Earn 25% returns on every game in just 3 hours!!!\n- Instant Withdrawals with UPI ID - no document uploads required\n- AI-powered AutoCreate Team Creation - Create 100+ teams in just 10 mins\n- Lot of Winnings and lot of fun!!! \n- My Invite Code - {referralKey}"
     },
     "production": {
         auth_secret_key: "crlzX2vWoFSwvwLRatBbVczDiRUZ7M8a",

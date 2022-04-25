@@ -46,6 +46,15 @@ class ReferralController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "addReferralLogin", req.originalUrl, err);
         }
     }
+
+    async getTotalReferralAmount(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let amount = await referralService.getTotalReferralAmount(req.decoded.id);
+            successHandler(statusCode.SUCCESS.message, amount, req, res);
+        } catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "addReferralLogin", req.originalUrl, err);
+        }
+    }
 }
 
 export default new ReferralController();

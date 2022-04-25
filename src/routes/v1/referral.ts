@@ -8,6 +8,8 @@ const routerV1: Router.Router = Router();
 
 routerV1.get('/getReferralDetails', authHandler.verifyToken, referralController.getReferralDetails);
 
-routerV1.post('/depositHandler', authHandler.verifyToken, referralController.despositHandler)
+routerV1.post('/depositHandler', authHandler.verifyToken, referralController.despositHandler);
+
+routerV1.get('/getTotalReferralAmount', authHandler.verifyToken, referralController.getTotalReferralAmount);
 
 export default routerV1;
