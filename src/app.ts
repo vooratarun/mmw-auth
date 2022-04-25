@@ -21,6 +21,7 @@ require('dotenv').config();
 
 
 const app = express();
+const path = require('path');
 
 console.log(process.env.NODE_ENV);
 
@@ -46,6 +47,13 @@ app.get('/auth/hello', (req: ei.Request, res: ei.Response) => {
     if(req) {
         res.status(200).json({"hello": "world"});
     }
+});
+
+app.use('/', function(req, res, next) {
+    if (req.url.endsWith('/') && !path.extname(req.url)) {
+        res.redirect(301, config.mmwProdUrl)
+    }
+    next();
 });
 
 app.use('/auth/v1', v1);
