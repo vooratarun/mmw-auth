@@ -1,13 +1,13 @@
 "use strict";
 
+import APIS from "../utils/apis";
 import RedisService from "./redisService";
 import Referral from "../models/Referral";
 // Interfaces
 import {ReferralInterface} from "../typescript_helpers/interfaces/referralInterface";
-import User from "../models/User";
-import { UserInterface } from "../typescript_helpers/interfaces/userInterfaces";
 import authService from "./auth.service";
 import config from "../config/config";
+import {hitAPI} from '../utils/helper';
 import profileService from "./profile/profile.service";
 import redisKeys from "../utils/redisKeys";
 
@@ -167,7 +167,7 @@ class ReferralService {
                             referral_credits: config.referralBonus,
                             user_status: 'DEPOSITED'
                         },{patch: true});
-                        //TODO : 2 API calls
+                        await this.depositReferralBonus(referral.referral_id, referral.user_id)
                         RedisService.deleteKey(redisKeys.userReferral(referral.referral_id));
                     }
                 }
@@ -181,6 +181,15 @@ class ReferralService {
             console.log(err);
         }
         return false;
+    }
+
+    async depositReferralBonus(referralalUserId: string, userId: string) {
+        const url = `${config.paymentServiceBaseUrl}${APIS.createUserWallet}`;
+        let referralToken = authService.generateAuthToken(referralalUserId);
+        await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
+
+        let userToken = authService.generateAuthToken(userId);
+        await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
     }
 
     async isValidReferralKey(referralKey: string) {
