@@ -124,6 +124,10 @@ class ReferralService {
             if(userId === referralUser.id || userId == null || await this.isAlreadyReferred(userId)) {
                 return false;
             }
+            let currentUser = await authService.getUserById(userId);
+            if(referralUser.device_token === currentUser.device_token) {
+                return false;
+            }
             let referralEntry: any = {
                 user_id: userId,
                 referral_id: referralUser.id,
