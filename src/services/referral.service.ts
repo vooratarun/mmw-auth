@@ -41,9 +41,9 @@ class ReferralService {
             let imageUrl = config.logoUrl;
             let text = config.shareText.replace('{referralKey}', user.referral_key).replace('{referralLink}', referralUrl);
             let shareMessage = { text, imageUrl };
-            
+
             let referralDetails = { referralKey: user.referral_key, referralUrl, bannerUrl, shareMessage, referrals, constants };
-            
+
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;
         }
@@ -188,7 +188,7 @@ class ReferralService {
     }
 
     async depositReferralBonus(referralalUserId: string, userId: string) {
-        const url = `${config.paymentServiceBaseUrl}${APIS.createUserWallet}`;
+        const url = `${config.paymentServiceBaseUrl}${APIS.referralBonus}`;
         let referralToken = authService.generateAuthToken(referralalUserId);
         await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
 
