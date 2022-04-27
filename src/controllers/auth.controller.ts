@@ -35,7 +35,7 @@ class AuthController {
                 const authToken = authService.generateAuthToken(id);
                 if(referralKey) {
                     //validate and add referral entry asynchronously
-                    referralService.addReferralJoin(user, referralKey);
+                    referralService.addReferralJoin(user.id, referralKey);
                 }
                 const response = {
                     id: user.id,
@@ -68,7 +68,7 @@ class AuthController {
             let name: string = handleStringParam(req.body.name);
             let stateId: string = handleStringParam(req.body.state_id);
             let deviceToken: string = handleStringParam(req.body.device_token);
-
+            let referralKey: string = handleStringParam(req.body.referralKey);
             // if(!stateId || !deviceToken) {
             //     return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
             // }
@@ -91,6 +91,10 @@ class AuthController {
 
             //create user wallet
             await authService.createUserWallet(req);
+            if(referralKey) {
+                //validate and add referral entry asynchronously
+                referralService.addReferralJoin(req.decoded.id, referralKey);
+            }
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {

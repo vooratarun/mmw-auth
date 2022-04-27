@@ -118,14 +118,14 @@ class ReferralService {
     //     }
     // }
 
-    async addReferralJoin(userJson: any, referralKey: string) {
+    async addReferralJoin(userId: string, referralKey: string) {
         try {
             let referralUser = await authService.getUserByReferralKey(referralKey);
-            if(userJson.id === referralUser.id || userJson == null || await this.isAlreadyReferred(userJson.id)) {
+            if(userId === referralUser.id || userId == null || await this.isAlreadyReferred(userId)) {
                 return false;
             }
             let referralEntry: any = {
-                user_id: userJson.id,
+                user_id: userId,
                 referral_id: referralUser.id,
                 user_status: 'INSTALLED',
                 user_credits: 0,
