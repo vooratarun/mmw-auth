@@ -42,7 +42,7 @@ class ReferralService {
             let text = config.shareText.replace('{referralKey}', user.referral_key).replace('{referralLink}', referralUrl);
             let shareMessage = { text, imageUrl };
             
-            let referralDetails = { referralUrl, bannerUrl, shareMessage, referrals, constants };
+            let referralDetails = { referralKey: user.referral_key, referralUrl, bannerUrl, shareMessage, referrals, constants };
             
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;
