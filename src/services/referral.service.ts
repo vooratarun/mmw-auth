@@ -121,12 +121,18 @@ class ReferralService {
     async addReferralJoin(userId: string, referralKey: string) {
         try {
             let referralUser = await authService.getUserByReferralKey(referralKey);
-            if(userId === referralUser.id || userId == null || await this.isAlreadyReferred(userId)) {
-                return false;
+            if(!userId) {
+                throw Error('USER_CANNOT_BE_NULL');
+            }
+            if(await this.isAlreadyReferred(userId)) {
+                throw Error('REFERRAL_ALREADY_ADDED');
+            }
+            if(userId === referralUser.id) {
+                return Error('USER_CANNOT_BE_SAME');
             }
             let currentUser = await authService.getUserById(userId);
             if(referralUser.device_token === currentUser.device_token) {
-                return false;
+                throw Error('DEVICE_CANNOT_BE_SAME');
             }
             let referralEntry: any = {
                 user_id: userId,

@@ -93,7 +93,7 @@ class AuthController {
             await authService.createUserWallet(req);
             if(referralKey) {
                 //validate and add referral entry asynchronously
-                referralService.addReferralJoin(req.decoded.id, referralKey);
+                await referralService.addReferralJoin(req.decoded.id, referralKey);
             }
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
