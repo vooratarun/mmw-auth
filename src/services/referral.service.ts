@@ -118,25 +118,34 @@ class ReferralService {
     //     }
     // }
 
+    async verifyReferralKey(userId: string, referralKey: string) {
+        let referralUser = await authService.getUserByReferralKey(referralKey);
+        await this.validateReferralJoin(referralUser, userId);
+    }
+
+    async validateReferralJoin(referralUser: any, userId: string) {
+        if(!referralUser) {
+            throw Error('INVALID_REFERRAL_KEY');
+        }
+        if(!userId) {
+            throw Error('USER_CANNOT_BE_NULL');
+        }
+        if(await this.isAlreadyReferred(userId)) {
+            throw Error('REFERRAL_ALREADY_ADDED');
+        }
+        if(userId === referralUser.id) {
+            return Error('USER_CANNOT_BE_SAME');
+        }
+        let currentUser = await authService.getUserById(userId);
+        if(referralUser.device_token === currentUser.device_token) {
+            throw Error('DEVICE_CANNOT_BE_SAME');
+        }
+    }
+
     async addReferralJoin(userId: string, referralKey: string) {
         try {
             let referralUser = await authService.getUserByReferralKey(referralKey);
-            if(!referralUser) {
-                throw Error('INVALID_REFERRAL_KEY');
-            }
-            if(!userId) {
-                throw Error('USER_CANNOT_BE_NULL');
-            }
-            if(await this.isAlreadyReferred(userId)) {
-                throw Error('REFERRAL_ALREADY_ADDED');
-            }
-            if(userId === referralUser.id) {
-                return Error('USER_CANNOT_BE_SAME');
-            }
-            let currentUser = await authService.getUserById(userId);
-            if(referralUser.device_token === currentUser.device_token) {
-                throw Error('DEVICE_CANNOT_BE_SAME');
-            }
+            await this.validateReferralJoin(referralUser, userId);
             let referralEntry: any = {
                 user_id: userId,
                 referral_id: referralUser.id,
@@ -150,7 +159,7 @@ class ReferralService {
             return true;
         } catch(err) {
             console.log(err);
-            throw err;
+            return false;
         }
     }
 
@@ -180,7 +189,7 @@ class ReferralService {
                             referral_credits: config.referralBonus,
                             user_status: 'DEPOSITED'
                         },{patch: true});
-                        await this.depositReferralBonus(referral.referral_id, referral.user_id)
+                        await this.depositReferralBonus(referral.referral_id);
                         RedisService.deleteKey(redisKeys.userReferral(referral.referral_id));
                     }
                 }
@@ -196,16 +205,16 @@ class ReferralService {
         return false;
     }
 
-    async depositReferralBonus(referralalUserId: string, userId: string) {
+    async depositReferralBonus(referralalUserId: string) {
         const url = `${config.paymentServiceBaseUrl}${APIS.referralBonus}`;
         let referralToken = `Bearer ${authService.generateAuthToken(referralalUserId)}`;
         console.log("calling referralalUserId")
         let result = await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
         console.log(result);
-        let userToken = `Bearer ${authService.generateAuthToken(userId)}`;
-        console.log("calling userId")
-        const result2 = await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
-        console.log(result2);
+        // let userToken = `Bearer ${authService.generateAuthToken(userId)}`;
+        // console.log("calling userId")
+        // const result2 = await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
+        // console.log(result2);
 
     }
 

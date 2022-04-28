@@ -2,6 +2,7 @@ import * as ei from "../typescript_helpers/interfaces/express";
 
 import {logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
 
+import { handleStringParam } from "../utils/helper";
 import referralService from "../services/referral.service";
 import statusCode from "../utils/statusCode";
 
@@ -55,6 +56,16 @@ class ReferralController {
             return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "addReferralLogin", req.originalUrl, err);
         }
     }
+
+    async verifyReferralKey(req: ei.Request, res: ei.Response): Promise<void> {
+		try {
+            let referralKey: string = handleStringParam(req.body.referralKey);
+			await referralService.verifyReferralKey(req.decoded.id, referralKey);
+			successHandler(statusCode.SUCCESS.message, true, req, res);
+		} catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, err.message, res, "verifyReferralKey", req.originalUrl, err);
+        }
+	}
 }
 
 export default new ReferralController();

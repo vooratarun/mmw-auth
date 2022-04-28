@@ -12,4 +12,6 @@ routerV1.post('/depositHandler', authHandler.verifyToken, referralController.des
 
 routerV1.get('/getTotalReferralAmount', authHandler.verifyToken, referralController.getTotalReferralAmount);
 
+routerV1.post('/verifyReferralKey', authHandler.verifyToken, referralController.verifyReferralKey);
+
 export default routerV1;
