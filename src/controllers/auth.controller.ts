@@ -56,6 +56,7 @@ class AuthController {
         try {
             const data = await authService.getStates();
 
+
             successHandler(statusCode.SUCCESS.message, {states: data}, req, res);
         }
         catch(err) {
