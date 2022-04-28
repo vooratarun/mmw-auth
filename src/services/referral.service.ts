@@ -121,6 +121,9 @@ class ReferralService {
     async addReferralJoin(userId: string, referralKey: string) {
         try {
             let referralUser = await authService.getUserByReferralKey(referralKey);
+            if(!referralUser) {
+                throw Error('INVALID_REFERRAL_KEY');
+            }
             if(!userId) {
                 throw Error('USER_CANNOT_BE_NULL');
             }
@@ -147,7 +150,7 @@ class ReferralService {
             return true;
         } catch(err) {
             console.log(err);
-            return false;
+            throw err;
         }
     }
 
