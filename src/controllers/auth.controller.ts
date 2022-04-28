@@ -99,7 +99,7 @@ class AuthController {
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateOnboardingData", req.originalUrl, err);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, err.message, res, "updateOnboardingData", req.originalUrl, err);
         }
     }
 
