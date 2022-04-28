@@ -185,7 +185,7 @@ class ReferralService {
                     let sum = await this.getTotalReferralAmount(referral.referral_id);
                     if(sum < config.maxCreditsAllowed) {
                         await new Referral().where({id: referral.id}).save({
-                            user_credits: config.referredUserBonus,
+                            user_credits: 0,
                             referral_credits: config.referralBonus,
                             user_status: 'DEPOSITED'
                         },{patch: true});
