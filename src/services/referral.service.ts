@@ -196,10 +196,14 @@ class ReferralService {
     async depositReferralBonus(referralalUserId: string, userId: string) {
         const url = `${config.paymentServiceBaseUrl}${APIS.referralBonus}`;
         let referralToken = `Bearer ${authService.generateAuthToken(referralalUserId)}`;
-        await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
-
+        console.log("calling referralalUserId")
+        let result = await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
+        console.log(result);
         let userToken = `Bearer ${authService.generateAuthToken(userId)}`;
-        await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
+        console.log("calling userId")
+        const result2 = await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
+        console.log(result2);
+
     }
 
     async isValidReferralKey(referralKey: string) {
