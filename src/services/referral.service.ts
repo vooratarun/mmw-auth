@@ -134,9 +134,9 @@ class ReferralService {
                 return Error('USER_CANNOT_BE_SAME');
             }
             let currentUser = await authService.getUserById(userId);
-            if(referralUser.device_token === currentUser.device_token) {
-                throw Error('DEVICE_CANNOT_BE_SAME');
-            }
+            // if(referralUser.device_token === currentUser.device_token) {
+            //     throw Error('DEVICE_CANNOT_BE_SAME');
+            // }
             let referralEntry: any = {
                 user_id: userId,
                 referral_id: referralUser.id,
