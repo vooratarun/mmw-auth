@@ -16,7 +16,7 @@ let config: configObj = {
         redisOtpExpiry: 60 * 3, // 3 minutes,
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
-        referralKeyLength: 15,
+        referralKeyLength: 6,
         mmwSiteUrl: 'http://localhost:3000/',
         mmwProdUrl: 'https://www.makemywin.com/',
         maxReferralCount: 200,
@@ -41,7 +41,7 @@ let config: configObj = {
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
-        referralKeyLength: 15,
+        referralKeyLength: 6,
         mmwSiteUrl: 'http://auth-staging.makemywin.com/',
         mmwProdUrl: 'https://www.makemywin.com/',
         maxReferralCount: 200,
