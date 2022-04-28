@@ -189,10 +189,10 @@ class ReferralService {
 
     async depositReferralBonus(referralalUserId: string, userId: string) {
         const url = `${config.paymentServiceBaseUrl}${APIS.referralBonus}`;
-        let referralToken = authService.generateAuthToken(referralalUserId);
+        let referralToken = `Bearer ${authService.generateAuthToken(referralalUserId)}`;
         await hitAPI(url, 'POST', { amount : config.referralBonus }, referralToken);
 
-        let userToken = authService.generateAuthToken(userId);
+        let userToken = `Bearer ${authService.generateAuthToken(userId)}`;
         await hitAPI(url, 'POST', { amount : config.referredUserBonus }, userToken);
     }
 
