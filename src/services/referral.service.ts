@@ -170,7 +170,7 @@ class ReferralService {
             if(referral == null) {
                 return;
             }
-            if(amount && amount >= config.minDepositForReferral && (referral.user_status == 'INSTALLED' || referral.user_status == 'DEPOSIT_PENDING')) {
+            if(amount && amount >= config.minDepositForReferral && (referral.user_status == 'INSTALLED' || referral.user_status == 'DEPOSIT PENDING')) {
                 const referredCount = await new Referral().where({referral_id : referral.referral_id}).count();
                 if(referredCount < config.maxReferralCount) {
                     let sum = await this.getTotalReferralAmount(referral.referral_id);
@@ -186,7 +186,7 @@ class ReferralService {
                 }
             } else if (amount && amount < config.minDepositForReferral && referral.user_status == 'INSTALLED') {
                 await new Referral().where({id: referral.id}).save({
-                    user_status: 'DEPOSIT_PENDING'
+                    user_status: 'DEPOSIT PENDING'
                 },{patch: true});
             }
             return true;
