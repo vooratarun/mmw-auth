@@ -66,7 +66,21 @@ let config: configObj = {
         redisOtpExpiry: 60 * 3, // 3 minutes
         paymentServiceBaseUrl: 'https://mmw-payment-prod-75xfeha6ha-el.a.run.app/ps/',
         notificationServiceBaseUrl: 'https://mmw-notify-prod-75xfeha6ha-el.a.run.app/notification/',
-		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT'
+		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT',
+
+
+        referralKeyLength: 6,
+        mmwSiteUrl: 'https://www.makemywin.com/',
+        mmwProdUrl: 'https://www.makemywin.com/',
+        maxReferralCount: 200,
+        maxCreditsAllowed: 300000,
+        referralBonus: 1,
+        referredUserBonus: 2,
+        minDepositForReferral: 2,
+        bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
+        logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
+        shareText:  "Hey! Join me in winning real money together on the best fantasy sports app MakeMyWin -  highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Click here & join using my referral link: {referralLink} to get\n- Earn 25% returns on every game in just 3 hours!!!\n- Instant Withdrawals with UPI ID - no document uploads required\n- AI-powered AutoCreate Team Creation - Create 100+ teams in just 10 mins\n- Lot of Winnings and lot of fun!!! \n- My Invite Code - {referralKey}"
+
     }
 };
 
