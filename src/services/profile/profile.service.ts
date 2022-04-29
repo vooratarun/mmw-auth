@@ -1,10 +1,12 @@
 "use strict";
+
+import RedisService from "../redisService";
+import User from "../../models/User";
 // Interfaces
 import {UserInterface} from "../../typescript_helpers/interfaces/userInterfaces";
-import User from "../../models/User";
 import UsersTokens from '../../models/UsersToken';
-import RedisService from "../redisService";
 import redisKeys from "../../utils/redisKeys";
+import referralService from "../referral.service";
 
 class ProfileService {
     async getUsers(): Promise<any[]> {
@@ -29,10 +31,19 @@ class ProfileService {
     async insertUser(data: UserInterface): Promise<any> {
         try {
             let user = await new User(data).save();
-            return user.toJSON();
+            let userData = user.toJSON();
+            //Update referral key happens asynchronously as to avoid waiting time
+            this.updateReferralKey(userData);
+            return userData;
         } catch(err) {
             throw err;
         }
+    }
+
+    async updateReferralKey(userJson) {
+        let referralKey: string = await referralService.generateReferralKey();
+        userJson['referral_key'] = referralKey;
+        await this.updateProfile(userJson.id, userJson);
     }
 
     async getUserById(id: string): Promise<any> {
@@ -75,7 +86,7 @@ class ProfileService {
         try {
             let users = await new User().where({id}).save(body, {patch: true});
             const usersJson: UserInterface = users.toJSON();
-            return usersJson;           
+            return usersJson;       
         }
         catch(err) {
             throw err;

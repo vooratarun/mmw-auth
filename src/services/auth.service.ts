@@ -1,18 +1,22 @@
 "use strict";
-// Interfaces
-import {UserInterface, OnboardingInterface} from "../typescript_helpers/interfaces/userInterfaces";
-import {StateInterface} from '../typescript_helpers/interfaces/stateInterface';
+
 import * as ei from "../typescript_helpers/interfaces/express";
-import User from "../models/User";
+
+// Interfaces
+import {OnboardingInterface, UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+
+import APIS from '../utils/apis';
+import RedisService from "./redisService";
 import State from '../models/State';
+import {StateInterface} from '../typescript_helpers/interfaces/stateInterface';
+import User from "../models/User";
 import UserLogins from '../models/UserLogin';
 import UsersInvitation from '../models/UserInvitation';
-import RedisService from "./redisService";
-import redisKeys from "../utils/redisKeys";
 import config from "../config/config";
-import jwt from 'jsonwebtoken';
 import {hitAPI} from '../utils/helper';
-import APIS from '../utils/apis';
+import jwt from 'jsonwebtoken';
+import profileService from "./profile/profile.service";
+import redisKeys from "../utils/redisKeys";
 
 class AuthService {
     async login(mobileNo: string): Promise<any> {
@@ -21,7 +25,10 @@ class AuthService {
         if(user) return user;
         else {
           const data = await new User({username: mobileNo, mobile_no: mobileNo}).save();
-          return data.toJSON();
+          const userJson = data.toJSON();
+          //Asynchronously update referral key
+          profileService.updateReferralKey(userJson);
+          return userJson;
         }
       } catch(err) {
         throw err;
@@ -62,6 +69,17 @@ class AuthService {
     async getUserByMobile(mobile: string): Promise<any> {
         try {
             let users = await new User().where({mobile_no: mobile}).fetch();
+            const usersJson: UserInterface = users.toJSON();
+            return usersJson;
+        }
+        catch(err) {
+            return null;
+        }
+    }
+
+    async getUserByReferralKey(referralKey: string): Promise<any> {
+        try {
+            let users = await new User().where({referral_key: referralKey}).fetch();
             const usersJson: UserInterface = users.toJSON();
             return usersJson;
         }

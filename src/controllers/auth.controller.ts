@@ -1,12 +1,14 @@
-import {errHandler, logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
 import * as ei from "../typescript_helpers/interfaces/express";
-import statusCode from "../utils/statusCode";
-import authService from '../services/auth.service';
-import profileService from '../services/profile/profile.service';
-import { handleStringParam, generateOtp } from "../utils/helper";
 
 // Interfaces
-import {UserInterface, OnboardingInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {OnboardingInterface, UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {errHandler, logErrorAndSendToErrHandler, successHandler} from "../utils/responseHandlers";
+import { generateOtp, handleStringParam } from "../utils/helper";
+
+import authService from '../services/auth.service';
+import profileService from '../services/profile/profile.service';
+import referralService from "../services/referral.service";
+import statusCode from "../utils/statusCode";
 
 class AuthController {
     async login(req: ei.Request, res: ei.Response): Promise<void> {
@@ -25,12 +27,16 @@ class AuthController {
         try {
             let id: string = handleStringParam(req.body.id);
             let otp: string = handleStringParam(req.body.otp);
+            let referralKey: string = handleStringParam(req.body.referralKey);
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
                 const user = await profileService.getUserById(id);
 				await authService.insertLoginTime(user.id);
                 const authToken = authService.generateAuthToken(id);
-
+                if(referralKey) {
+                    //validate and add referral entry asynchronously
+                    referralService.addReferralJoin(user.id, referralKey);
+                }
                 const response = {
                     id: user.id,
                     show_onboarding: user.show_onboarding,
@@ -50,6 +56,7 @@ class AuthController {
         try {
             const data = await authService.getStates();
 
+
             successHandler(statusCode.SUCCESS.message, {states: data}, req, res);
         }
         catch(err) {
@@ -62,7 +69,7 @@ class AuthController {
             let name: string = handleStringParam(req.body.name);
             let stateId: string = handleStringParam(req.body.state_id);
             let deviceToken: string = handleStringParam(req.body.device_token);
-
+            let referralKey: string = handleStringParam(req.body.referralKey);
             // if(!stateId || !deviceToken) {
             //     return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
             // }
@@ -85,6 +92,10 @@ class AuthController {
 
             //create user wallet
             await authService.createUserWallet(req);
+            if(referralKey) {
+                //validate and add referral entry asynchronously
+                await referralService.addReferralJoin(req.decoded.id, referralKey);
+            }
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
