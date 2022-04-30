@@ -180,8 +180,9 @@ class AuthService {
 	async insertInvitation(mobileNumber: string): Promise<any> {
         try {
 			let isAlreadyInvited = await new UsersInvitation().where({mobile_number: mobileNumber}).fetchAll();
-			if(isAlreadyInvited.length) return true;
-			await new UsersInvitation({mobile_number: mobileNumber}).save();
+			if(!isAlreadyInvited.length){
+				await new UsersInvitation({mobile_number: mobileNumber}).save();
+			}
 
 			const url = `${config.notificationServiceBaseUrl}${APIS.sendSMS}`;
 			const smsBody = {
