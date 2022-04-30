@@ -43,7 +43,6 @@ class ProfileService {
     async updateReferralKey(userJson) {
         let referralKey: string = await referralService.generateReferralKey();
         // userJson['referral_key'] = referralKey;
-        console.log("updating referral key", userJson);
         await this.updateProfileNew(userJson.id,referralKey);
     }
 
@@ -100,10 +99,10 @@ class ProfileService {
         try {
             let users = await new User().where({id}).save({referral_key : referral_key}, {patch: true});
             const usersJson: UserInterface = users.toJSON();
+
             return usersJson;
         }
         catch(err) {
-            console.log("referral key update error  ")
             console.log(err);
             throw err;
         }
