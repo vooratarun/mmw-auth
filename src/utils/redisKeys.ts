@@ -6,6 +6,9 @@ const redisKeys = {
     },
     expiredJWT: (authToken?: string) => {
         return `expired!${authToken}!token`
+    },
+    userReferral: (userId: string) => {
+        return `user!${userId}!referrals`
     }
 };
 

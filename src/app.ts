@@ -1,22 +1,27 @@
 // "use strict";
 
-// Dependencies
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-require('dotenv').config();
-
-// Requiremets
-import config from "./config/config";
-import {logExceptions} from "./utils/logger";
-import {LoggerStream} from './config/winston';
-
-// Routes
-import v1 from "./routes/v1/index";
 import * as ei from "./typescript_helpers/interfaces/express";
 
+import {LoggerStream} from './config/winston';
+// Requiremets
+import config from "./config/config";
+import cors from 'cors';
+// Dependencies
+import express from 'express';
+import helmet from 'helmet';
+import {logExceptions} from "./utils/logger";
+import morgan from 'morgan';
+import referralController from './controllers/referral.controller';
+import referralService from "./services/referral.service";
+// Routes
+import v1 from "./routes/v1/index";
+
+require('dotenv').config();
+
+
+
 const app = express();
+const path = require('path');
 
 console.log(process.env.NODE_ENV);
 
@@ -44,7 +49,26 @@ app.get('/auth/hello', (req: ei.Request, res: ei.Response) => {
     }
 });
 
+app.use('/', function(req, res, next) {
+    if (req.url.endsWith('/') && !path.extname(req.url)) {
+        res.redirect(301, config.mmwProdUrl)
+    }
+    next();
+});
+
 app.use('/auth/v1', v1);
+
+app.get('/getReferralConstants', referralController.getReferralConstants);
+
+app.get("/:referralKey", async (req: ei.Request, res: ei.Response) => {
+    if(await referralService.isValidReferralKey(req.params.referralKey)) {
+        res.writeHead(301, {
+            Location: config.mmwSiteUrl
+        }).end(); 
+    } else {
+        res.sendStatus(404);
+    }
+});
 
 app.use((err : Error, req : ei.Request, res : ei.Response, _next : ei.NextFunction) => {
 
