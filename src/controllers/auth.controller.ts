@@ -27,16 +27,16 @@ class AuthController {
         try {
             let id: string = handleStringParam(req.body.id);
             let otp: string = handleStringParam(req.body.otp);
-            let referralKey: string = handleStringParam(req.body.referralKey);
+            // let referralKey: string = handleStringParam(req.body.referralKey);
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
                 const user = await profileService.getUserById(id);
 				await authService.insertLoginTime(user.id);
                 const authToken = authService.generateAuthToken(id);
-                if(referralKey) {
-                    //validate and add referral entry asynchronously
-                    referralService.addReferralJoin(user.id, referralKey);
-                }
+                // if(referralKey) {
+                //     //validate and add referral entry asynchronously
+                //     referralService.addReferralJoin(user.id, referralKey);
+                // }
                 const response = {
                     id: user.id,
                     show_onboarding: user.show_onboarding,
