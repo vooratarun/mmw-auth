@@ -26,11 +26,14 @@ class AuthService {
         else {
           const data = await new User({username: mobileNo, mobile_no: mobileNo}).save();
           const userJson = data.toJSON();
+
+          console.log(userJson);
           //Asynchronously update referral key
-         // profileService.updateReferralKey(userJson);
+          await profileService.updateReferralKey(userJson);
           return userJson;
         }
       } catch(err) {
+          console.log(err);
         throw err;
       }
     }
