@@ -79,12 +79,13 @@ let config: configObj = {
         minDepositForReferral: 49,
         bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
         logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
-        shareText:  "Hey! Join me in winning real money together on the best fantasy sports app MakeMyWin -  highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Click here & join using my referral link: {referralLink} to get\n- Earn 25% returns on every game in just 3 hours!!!\n- Instant Withdrawals with UPI ID - no document uploads required\n- AI-powered AutoCreate Team Creation - Create 100+ teams in just 10 mins\n- Lot of Winnings and lot of fun!!! \n- My Invite Code - {referralKey}"
+        shareText: "Hey! Join in winning real money together on the amazing and simple sports fantasy app - Referral Code - {referralKey} at  https://www.makemywin.com"
 
     }
 };
 
 // the one who got referred.....
 //referredUserBonus: 10,
+// shareText:  "Hey! Join me in winning real money together on the best fantasy sports app MakeMyWin -  highest win rate in fantasy cricket  - in just 3 clicks in 10 seconds! Click here & join using my referral link: {referralLink} to get\n- Earn 25% returns on every game in just 3 hours!!!\n- Instant Withdrawals with UPI ID - no document uploads required\n- AI-powered AutoCreate Team Creation - Create 100+ teams in just 10 mins\n- Lot of Winnings and lot of fun!!! \n- My Invite Code - {referralKey}",
 
 export default config[env];
