@@ -76,7 +76,7 @@ let config: configObj = {
         maxCreditsAllowed: 50000,
         referralBonus: 5,
         referredUserBonus: 10,
-        minDepositForReferral: 49,
+        minDepositForReferral: 25,
         bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
         logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
         shareText: "Hey! Join in winning real money together on the amazing and simple sports fantasy app - Referral Code - {referralKey} at  https://www.makemywin.com"
