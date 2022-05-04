@@ -10,18 +10,32 @@ const myFormat = printf(info => {
     return `${(new Date()).toISOString()} [${info.label}] ${info.level}: ${info.message}`;
 });
 
+// const options = {
+//     file: {
+//         level: 'info',
+//         filename: `${appRoot}/logs/${fileName}.log`,
+//         handleExceptions: true,
+//         json: true,
+//         timestamp: true
+//     },
+//     console: {
+//         level: 'info',
+//         handleExceptions: true,
+//         json: true,
+//         colorize: true,
+//         format: combine(
+//             label({ label: 'logging' }),
+//             timestamp(),
+//             myFormat
+//         ),
+//     },
+// };
+
 const options = {
-    file: {
+    console: {
         level: 'info',
-        filename: `${appRoot}/logs/${fileName}.log`,
         handleExceptions: true,
         json: true,
-        timestamp: true
-    },
-    console: {
-        level: 'debug',
-        handleExceptions: true,
-        json: false,
         colorize: true,
         format: combine(
             label({ label: 'logging' }),
@@ -36,7 +50,7 @@ const options = {
 export const logger = winston.createLogger({
     transports: [
         new winston.transports.Console(options.console),
-        new winston.transports.File(options.file)
+        // new winston.transports.File(options.file)
     ],
     exitOnError: false, // do not exit on handled exceptions
 });
