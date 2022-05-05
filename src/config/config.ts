@@ -14,6 +14,7 @@ let config: configObj = {
             maxRetriesPerRequest: 100
         },
         redisOtpExpiry: 60 * 3, // 3 minutes,
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 6,
@@ -39,6 +40,7 @@ let config: configObj = {
             password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 6,
@@ -64,6 +66,7 @@ let config: configObj = {
             password: "JcXbaOqVjfj7xYKiDdeNaFtBtWifRRfK"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'https://mmw-payment-prod-75xfeha6ha-el.a.run.app/ps/',
         notificationServiceBaseUrl: 'https://mmw-notify-prod-75xfeha6ha-el.a.run.app/notification/',
 		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT',

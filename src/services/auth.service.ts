@@ -121,8 +121,10 @@ class AuthService {
         }
     }
 
-    generateAuthToken(userId: string): string {
-        const token:string = jwt.sign({ id: userId }, config.auth_secret_key);
+    async generateAuthToken(userId: string): Promise<string> {
+        const token:string = jwt.sign({ id: userId }, config.auth_secret_key, {expiresIn: config.jwtExpiry});
+		const authKey:string = redisKeys.userAuth(userId);
+		await RedisService.setKey(authKey, token)
         return token;
     }
 
@@ -196,6 +198,17 @@ class AuthService {
             throw err;
         }
     }
+
+	async invalidateJWTIfUserIsLoggedIn(userId: string): Promise<boolean> {
+		const authKey:string = redisKeys.userAuth(userId);
+		const jwtToken = await RedisService.getKey(authKey);
+		if(jwtToken){
+			await RedisService.setKey(redisKeys.expiredJWT(jwtToken), authKey, config.jwtExpiry);
+			await RedisService.deleteKey(authKey);
+		}
+
+		return true;
+	}
 
 }
 

@@ -85,17 +85,17 @@ class AuthHandler {
     }
 
     invalidateToken(req: ei.Request, res: ei.Response, next: ei.NextFunction) {
-        if(req.headers['authorization']) {
-            req.token = req.headers['authorization'];
+        if(req.headers['authorization'] && req.headers['authorization'].split(" ").length === 2) {
+            req.token = req.headers['authorization'].split(" ")[1];
             // Extract data
             jwt.verify(req.token, config.auth_secret_key, async (err: any, authData: JwtTokenResposne) => {
                 if(err) {
                     return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl, err);
                 }
-
-                RedisService.setKey(redisKeys.expiredJWT(req.token), authData.id)
+				req.decoded = authData;
+                RedisService.setKey(redisKeys.expiredJWT(req.token), authData.id, config.jwtExpiry)
                 return next();
-                });
+            });
         } else {
             return logErrorAndSendToErrHandler(req, statusCode.TOKEN_AUTHENTICATION_FAILED.code, statusCode.TOKEN_AUTHENTICATION_FAILED.message, res, "verifytoken", req.originalUrl);
         }
