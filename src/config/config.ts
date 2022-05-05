@@ -14,6 +14,7 @@ let config: configObj = {
             maxRetriesPerRequest: 100
         },
         redisOtpExpiry: 60 * 3, // 3 minutes,
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 6,
@@ -39,6 +40,7 @@ let config: configObj = {
             password: "wCK73JeHSp1f1wK4yZhBuWfzbs7WOBLt"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'http://35.154.221.203:4000/ps/',
 		notificationServiceBaseUrl: 'http://35.154.221.203:3000/notification/',
         referralKeyLength: 6,
@@ -64,6 +66,7 @@ let config: configObj = {
             password: "JcXbaOqVjfj7xYKiDdeNaFtBtWifRRfK"
         },
         redisOtpExpiry: 60 * 3, // 3 minutes
+		jwtExpiry: 60 * 60 * 24 * 60, // 2 months
         paymentServiceBaseUrl: 'https://mmw-payment-prod-75xfeha6ha-el.a.run.app/ps/',
         notificationServiceBaseUrl: 'https://mmw-notify-prod-75xfeha6ha-el.a.run.app/notification/',
 		appDownloadSMS: 'Get the MakeMyWin app and enjoy fantasy sports on the go! Click https://bit.ly/MakeMyWin_now to download and start playing!!! - MakeMyWin BATLNT',
@@ -76,7 +79,7 @@ let config: configObj = {
         maxCreditsAllowed: 50000,
         referralBonus: 5,
         referredUserBonus: 10,
-        minDepositForReferral: 49,
+        minDepositForReferral: 25,
         bannerUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/banners/referral_banner.png",
         logoUrl: "https://makemywin.s3.ap-south-1.amazonaws.com/static-assets/images/logo/mmw-logo.png",
         shareText: "Hey! Join in winning real money together on the amazing and simple sports fantasy app - Referral Code - {referralKey} at  https://www.makemywin.com"

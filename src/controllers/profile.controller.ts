@@ -7,6 +7,8 @@ import { handleStringParam } from "../utils/helper";
 
 // Interfaces
 import {UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import RedisService from "../services/redisService";
+import redisKeys from "../utils/redisKeys";
 
 
 
@@ -25,6 +27,9 @@ class ProfileController {
 
     async logout(req: ei.Request, res: ei.Response): Promise<void> {
         try {
+			const id: string = req.decoded.id;
+			const authKey = redisKeys.userAuth(id)
+			await RedisService.deleteKey(authKey)
             successHandler(statusCode.SUCCESS.message, null, req, res);
         }
         catch(err) {

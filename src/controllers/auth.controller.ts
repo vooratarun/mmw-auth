@@ -27,16 +27,17 @@ class AuthController {
         try {
             let id: string = handleStringParam(req.body.id);
             let otp: string = handleStringParam(req.body.otp);
-            let referralKey: string = handleStringParam(req.body.referralKey);
+            // let referralKey: string = handleStringParam(req.body.referralKey);
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
+				await authService.invalidateJWTIfUserIsLoggedIn(id)
                 const user = await profileService.getUserById(id);
 				await authService.insertLoginTime(user.id);
-                const authToken = authService.generateAuthToken(id);
-                if(referralKey) {
-                    //validate and add referral entry asynchronously
-                    referralService.addReferralJoin(user.id, referralKey);
-                }
+                const authToken = await authService.generateAuthToken(id);
+                // if(referralKey) {
+                //     //validate and add referral entry asynchronously
+                //     referralService.addReferralJoin(user.id, referralKey);
+                // }
                 const response = {
                     id: user.id,
                     show_onboarding: user.show_onboarding,
@@ -99,7 +100,12 @@ class AuthController {
             successHandler(statusCode.SUCCESS.message, {}, req, res);
         }
         catch(err) {
-            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, err.message, res, "updateOnboardingData", req.originalUrl, err);
+            const onBoardingData: OnboardingInterface = {
+                show_onboarding: true
+            };
+
+            await authService.updateOnboardingData(req.decoded.id, onBoardingData);
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "updateOnboardingData", req.originalUrl, err);
         }
     }
 

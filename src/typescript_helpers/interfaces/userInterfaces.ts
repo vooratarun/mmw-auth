@@ -5,8 +5,7 @@ export interface UserInterface {
     mobile_no ?: string,
     email?: string,
     createdAt ?: string,
-    updatedAt ?: string,
-    referralKey ?: string
+    updatedAt ?: string
 }
 
 export interface OnboardingInterface {

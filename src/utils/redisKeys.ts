@@ -9,7 +9,10 @@ const redisKeys = {
     },
     userReferral: (userId: string) => {
         return `user!${userId}!referrals`
-    }
+    },
+	userAuth: (userId: string) => {
+		return `users!${userId}!logged_in!jwt`
+	}
 };
 
 export default redisKeys;
