@@ -140,6 +140,11 @@ class ReferralService {
         if(referralUser.device_token === currentUser.device_token) {
             throw Error('DEVICE_CANNOT_BE_SAME');
         }
+        let result = await new Referral().isDeviceAlreadyreferred(currentUser.device_token);
+        let deviceTokenCount: number = result[0].count;
+        if(deviceTokenCount > 0) {
+            throw Error('DEVICE_ALREADY_REFERRED');
+        }
     }
 
     async addReferralJoin(userId: string, referralKey: string) {
