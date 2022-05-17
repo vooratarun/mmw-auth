@@ -34,11 +34,11 @@ app.use(helmet()); //Helmet helps you secure your Express apps by setting variou
 
 process.on("uncaughtException", e => {
     logExceptions(e);
-    process.exit(1);
+    // process.exit(1);
 });
 process.on("unhandledRejection", e => {
     logExceptions(e);
-    process.exit(1);
+    // process.exit(1);
 });
 
 app.use('/auth/v1', v1);
@@ -64,7 +64,7 @@ app.get("/:referralKey", async (req: ei.Request, res: ei.Response) => {
     if(await referralService.isValidReferralKey(req.params.referralKey)) {
         res.writeHead(301, {
             Location: config.mmwSiteUrl
-        }).end(); 
+        }).end();
     } else {
         res.sendStatus(404);
     }

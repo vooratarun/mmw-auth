@@ -30,9 +30,10 @@ class AuthController {
             // let referralKey: string = handleStringParam(req.body.referralKey);
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
+				await authService.invalidateJWTIfUserIsLoggedIn(id)
                 const user = await profileService.getUserById(id);
 				await authService.insertLoginTime(user.id);
-                const authToken = authService.generateAuthToken(id);
+                const authToken = await authService.generateAuthToken(id);
                 // if(referralKey) {
                 //     //validate and add referral entry asynchronously
                 //     referralService.addReferralJoin(user.id, referralKey);

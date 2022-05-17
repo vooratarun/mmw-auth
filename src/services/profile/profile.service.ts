@@ -43,7 +43,7 @@ class ProfileService {
     async updateReferralKey(userJson) {
         let referralKey: string = await referralService.generateReferralKey();
         // userJson['referral_key'] = referralKey;
-        await this.updateProfileNew(userJson.id,referralKey);
+        await this.updateRefKeyDatabase(userJson.id,referralKey);
     }
 
     async getUserById(id: string): Promise<any> {
@@ -95,11 +95,10 @@ class ProfileService {
         }
     }
 
-    async updateProfileNew(id: string, referral_key : String): Promise<any> {
+    async updateRefKeyDatabase(id: string, referral_key : String): Promise<any> {
         try {
             let users = await new User().where({id}).save({referral_key : referral_key}, {patch: true});
             const usersJson: UserInterface = users.toJSON();
-
             return usersJson;
         }
         catch(err) {
