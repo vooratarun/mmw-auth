@@ -150,10 +150,12 @@ class AuthService {
         }
     }
 
-    async createUserWallet(req: ei.Request): Promise<any> {
+    async createUserWallet(req: ei.Request, referralKey : string): Promise<any> {
         try {
             const url = `${config.paymentServiceBaseUrl}${APIS.createUserWallet}`;
-            await hitAPI(url, 'POST', null, req.headers.authorization);
+            await hitAPI(url, 'POST', {
+                referral_key : referralKey
+            }, req.headers.authorization);
             return true;
         } catch(err) {
             console.error(err);
