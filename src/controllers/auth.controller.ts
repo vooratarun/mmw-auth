@@ -14,7 +14,12 @@ class AuthController {
     async login(req: ei.Request, res: ei.Response): Promise<void> {
         try {
             let mobileNo: string = handleStringParam(req.body.mobile_no);
-            const user: UserInterface = await authService.login(mobileNo);
+            let type:string = 'paid';
+
+            if(req.headers.platform === "playstore") {
+                type = "free";
+            }
+            const user: UserInterface = await authService.login(mobileNo,type);
             await authService.storeUserOtp(user.id, generateOtp(), mobileNo);
             successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
         }
@@ -30,7 +35,7 @@ class AuthController {
             // let referralKey: string = handleStringParam(req.body.referralKey);
             const isOTPValid: boolean = await authService.verifyUserOtp(id, otp);
             if(isOTPValid) {
-				await authService.invalidateJWTIfUserIsLoggedIn(id)
+				await authService.invalidateJWTIfUserIsLoggedIn(id);
                 const user = await profileService.getUserById(id);
 				await authService.insertLoginTime(user.id);
                 const authToken = await authService.generateAuthToken(id);

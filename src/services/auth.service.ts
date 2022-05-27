@@ -19,12 +19,16 @@ import profileService from "./profile/profile.service";
 import redisKeys from "../utils/redisKeys";
 
 class AuthService {
-    async login(mobileNo: string): Promise<any> {
+    async login(mobileNo: string, type: string): Promise<any> {
       try {
-        const user: UserInterface = await this.getUserByMobile(mobileNo);
+        const user: UserInterface = await this.getUserByMobile(mobileNo,type);
         if(user) return user;
         else {
-          const data = await new User({username: mobileNo, mobile_no: mobileNo}).save();
+          let username:string = mobileNo;
+          if(type === "free")  {
+              username = mobileNo + "_free";
+          }
+          const data = await new User({username: username, mobile_no: mobileNo, type: type}).save();
           const userJson = data.toJSON();
 
           // console.log(userJson);
@@ -37,26 +41,7 @@ class AuthService {
         throw err;
       }
     }
-    async getUsers(): Promise<any[]> {
-        try {
 
-            let users = await User.fetchAll();
-            const usersJson: UserInterface[] = users.toJSON();
-            return usersJson;
-        }
-        catch(err) {
-            throw err;
-        }
-    }
-
-    async insertUser(data: UserInterface): Promise<any> {
-        try {
-            let user = await new User(data).save();
-            return user.toJSON();
-        } catch(err) {
-            throw err;
-        }
-    }
 
     async getUserById(id: string): Promise<any> {
         try {
@@ -69,9 +54,9 @@ class AuthService {
         }
     }
 
-    async getUserByMobile(mobile: string): Promise<any> {
+    async getUserByMobile(mobile: string, type: string): Promise<any> {
         try {
-            let users = await new User().where({mobile_no: mobile}).fetch();
+            let users = await new User().where({mobile_no: mobile, type : type}).fetch();
             const usersJson: UserInterface = users.toJSON();
             return usersJson;
         }
