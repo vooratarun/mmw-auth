@@ -14,3 +14,10 @@ export interface OnboardingInterface {
     device_token?: string,
 	show_onboarding?: boolean
 }
+
+
+export interface UserOTPInterface {
+    id: string,
+    user_id: string,
+    otp: string
+}

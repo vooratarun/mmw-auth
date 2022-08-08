@@ -58,7 +58,11 @@ var statusCode = {
   "DEVICE_TOKEN_REQUIRED": {
     code: 422,
     message: "Device token required"
-  }
+  },
+  "OTP_LIMIT_EXCEEDED":{
+      code: 422,
+      message: 'OTP limit exceeded'
+  },
 };
 
 
