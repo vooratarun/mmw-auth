@@ -22,7 +22,7 @@ class AuthController {
             if(req.headers.platform === "playstore") {
                 type = "free";
             }
-            const user: UserInterface = await authService.login(mobileNo,type);
+            const user: UserInterface = await authService.login(mobileNo,type, req.header("deviceId"));
             let otpCount = await authService.getUserOTPCountToday(user.id);
             console.log(otpCount);
             if(otpCount >= 10) {
