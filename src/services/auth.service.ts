@@ -55,6 +55,32 @@ class AuthService {
                     and created_at between now() - interval '1 day' and now();`,
                     [id]
             );
+
+            //console.log("result......",result.rows);
+
+            let count = parseInt(result.rows[0]["count"]);
+            return count;
+            // let users =
+            // const usersJson: UserInterface = users.toJSON();
+            // return usersJson;
+        }
+        catch(err) {
+            return 0;
+        }
+    }
+
+    async getUserOTPIPCountToday(ip: string): Promise<any> {
+        try {
+
+            let knex = Database.getInstance().getKnex();
+
+            let result = await knex.raw(`
+                    select count(id)::int
+                    from users_otp where ? = any(ip)
+                    and created_at between now() - interval '1 day' and now();`,
+                [ip]
+            );
+
             //console.log("result......",result.rows);
 
             let count = parseInt(result.rows[0]["count"]);
@@ -103,10 +129,12 @@ class AuthService {
         }
     }
 
-    async storeUserOtp(userId: string, otp: string, mobileNo: string, ip: string[]) {
+    async storeUserOtp(userId: string, otp: string, mobileNo: string, ip: string[], deviceid: string) {
         try {
 
-            await new UsersOTP({user_id: userId, otp : otp, ip: ip}).save();
+            await new UsersOTP({user_id: userId, otp : otp, ip: ip,
+                device_id : deviceid
+            }).save();
 
             const url = `${config.notificationServiceBaseUrl}${APIS.sendOTP}`;
 			const otpBody = {
