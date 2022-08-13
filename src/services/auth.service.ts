@@ -69,6 +69,31 @@ class AuthService {
         }
     }
 
+    async getUserOTPDeviceCountToday(deviceId: string): Promise<any> {
+        try {
+
+            let knex = Database.getInstance().getKnex();
+
+            let result = await knex.raw(`
+                    select count(id)::int
+                    from users_otp where device_id = ?
+                    and created_at between now() - interval '1 day' and now();`,
+                [deviceId]
+            );
+
+            //console.log("result......",result.rows);
+
+            let count = parseInt(result.rows[0]["count"]);
+            return count;
+            // let users =
+            // const usersJson: UserInterface = users.toJSON();
+            // return usersJson;
+        }
+        catch(err) {
+            return 0;
+        }
+    }
+
     async getUserOTPIPCountToday(ip: string): Promise<any> {
         try {
 
