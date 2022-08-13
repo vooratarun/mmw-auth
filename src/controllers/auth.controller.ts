@@ -38,7 +38,7 @@ class AuthController {
 
 
             let deviceOTPCount = await authService.getUserOTPDeviceCountToday(req.header("deviceId"));
-            if(deviceOTPCount >= 1) {
+            if(deviceOTPCount >= 10) {
                 return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
             }
 
