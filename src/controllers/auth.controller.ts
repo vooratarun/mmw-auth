@@ -25,7 +25,7 @@ class AuthController {
             const user: UserInterface = await authService.login(mobileNo,type);
             let otpCount = await authService.getUserOTPCountToday(user.id);
             console.log(otpCount);
-            if(otpCount >= 10) {
+            if(otpCount >= 5) {
                 return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
             }
             await authService.storeUserOtp(user.id, generateOtp(), mobileNo,ip);
