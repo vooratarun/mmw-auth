@@ -21,7 +21,7 @@ import redisKeys from "../utils/redisKeys";
 import UsersOTP from "../models/UsersOTP";
 
 class AuthService {
-    async login(mobileNo: string, type: string): Promise<any> {
+    async login(mobileNo: string, type: string, deviceId: string): Promise<any> {
       try {
         const user: UserInterface = await this.getUserByMobile(mobileNo,type);
         if(user) return user;
@@ -30,7 +30,7 @@ class AuthService {
           if(type === "free")  {
               username = mobileNo + "_free";
           }
-          const data = await new User({username: username, mobile_no: mobileNo, type: type}).save();
+          const data = await new User({username: username, mobile_no: mobileNo, type: type, device_token: deviceId }).save();
           const userJson = data.toJSON();
 
           // console.log(userJson);
@@ -55,6 +55,57 @@ class AuthService {
                     and created_at between now() - interval '1 day' and now();`,
                     [id]
             );
+
+            //console.log("result......",result.rows);
+
+            let count = parseInt(result.rows[0]["count"]);
+            return count;
+            // let users =
+            // const usersJson: UserInterface = users.toJSON();
+            // return usersJson;
+        }
+        catch(err) {
+            return 0;
+        }
+    }
+
+    async getUserOTPDeviceCountToday(deviceId: string): Promise<any> {
+        try {
+
+            let knex = Database.getInstance().getKnex();
+
+            let result = await knex.raw(`
+                    select count(id)::int
+                    from users_otp where device_id = ?
+                    and created_at between now() - interval '1 day' and now();`,
+                [deviceId]
+            );
+
+            //console.log("result......",result.rows);
+
+            let count = parseInt(result.rows[0]["count"]);
+            return count;
+            // let users =
+            // const usersJson: UserInterface = users.toJSON();
+            // return usersJson;
+        }
+        catch(err) {
+            return 0;
+        }
+    }
+
+    async getUserOTPIPCountToday(ip: string): Promise<any> {
+        try {
+
+            let knex = Database.getInstance().getKnex();
+
+            let result = await knex.raw(`
+                    select count(id)::int
+                    from users_otp where ? = any(ip)
+                    and created_at between now() - interval '1 day' and now();`,
+                [ip]
+            );
+
             //console.log("result......",result.rows);
 
             let count = parseInt(result.rows[0]["count"]);
@@ -103,10 +154,12 @@ class AuthService {
         }
     }
 
-    async storeUserOtp(userId: string, otp: string, mobileNo: string, ip: string[]) {
+    async storeUserOtp(userId: string, otp: string, mobileNo: string, ip: string[], deviceid: string) {
         try {
 
-            await new UsersOTP({user_id: userId, otp : otp, ip: ip}).save();
+            await new UsersOTP({user_id: userId, otp : otp, ip: ip,
+                device_id : deviceid
+            }).save();
 
             const url = `${config.notificationServiceBaseUrl}${APIS.sendOTP}`;
 			const otpBody = {

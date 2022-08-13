@@ -22,13 +22,27 @@ class AuthController {
             if(req.headers.platform === "playstore") {
                 type = "free";
             }
-            const user: UserInterface = await authService.login(mobileNo,type);
+            const user: UserInterface = await authService.login(mobileNo,type, req.header("deviceId"));
             let otpCount = await authService.getUserOTPCountToday(user.id);
             console.log(otpCount);
             if(otpCount >= 5) {
                 return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
             }
-            await authService.storeUserOtp(user.id, generateOtp(), mobileNo,ip);
+
+            if(ip.length > 0 ) {
+                let ipOTpCount = await authService.getUserOTPIPCountToday(ip[0]);
+                if(ipOTpCount >= 10) {
+                    return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
+                }
+            }
+
+
+            let deviceOTPCount = await authService.getUserOTPDeviceCountToday(req.header("deviceId"));
+            if(deviceOTPCount >= 10) {
+                return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
+            }
+
+            await authService.storeUserOtp(user.id, generateOtp(), mobileNo,ip,req.header("deviceId"));
             successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
         }
         catch(err) {
