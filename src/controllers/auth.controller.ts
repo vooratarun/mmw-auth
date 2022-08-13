@@ -13,6 +13,9 @@ import statusCode from "../utils/statusCode";
 class AuthController {
     async login(req: ei.Request, res: ei.Response): Promise<void> {
         try {
+
+            let ip: string[] = req.ips;
+
             let mobileNo: string = handleStringParam(req.body.mobile_no);
             let type:string = 'paid';
 
@@ -20,7 +23,12 @@ class AuthController {
                 type = "free";
             }
             const user: UserInterface = await authService.login(mobileNo,type);
-            await authService.storeUserOtp(user.id, generateOtp(), mobileNo);
+            let otpCount = await authService.getUserOTPCountToday(user.id);
+            console.log(otpCount);
+            if(otpCount >= 10) {
+                return logErrorAndSendToErrHandler(req, statusCode.OTP_LIMIT_EXCEEDED.code, statusCode.OTP_LIMIT_EXCEEDED.message, res, "login", req.originalUrl);
+            }
+            await authService.storeUserOtp(user.id, generateOtp(), mobileNo,ip);
             successHandler(statusCode.OTP_SENT.message, {id: user.id}, req, res);
         }
         catch(err) {

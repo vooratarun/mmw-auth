@@ -31,6 +31,7 @@ app.use(cors())
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(helmet()); //Helmet helps you secure your Express apps by setting various HTTP headers(contentSecurityPolicy,xssFilter,referrerPolicy etc).
+app.set('trust proxy', true);
 
 process.on("uncaughtException", e => {
     logExceptions(e);

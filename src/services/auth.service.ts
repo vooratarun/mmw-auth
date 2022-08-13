@@ -1,9 +1,10 @@
 "use strict";
 
 import * as ei from "../typescript_helpers/interfaces/express";
+import Database from '../database';
 
 // Interfaces
-import {OnboardingInterface, UserInterface} from "../typescript_helpers/interfaces/userInterfaces";
+import {OnboardingInterface, UserInterface, UserOTPInterface} from "../typescript_helpers/interfaces/userInterfaces";
 
 import APIS from '../utils/apis';
 import RedisService from "./redisService";
@@ -17,6 +18,7 @@ import {hitAPI} from '../utils/helper';
 import jwt from 'jsonwebtoken';
 import profileService from "./profile/profile.service";
 import redisKeys from "../utils/redisKeys";
+import UsersOTP from "../models/UsersOTP";
 
 class AuthService {
     async login(mobileNo: string, type: string): Promise<any> {
@@ -42,10 +44,35 @@ class AuthService {
       }
     }
 
+    async getUserOTPCountToday(id: string): Promise<any> {
+        try {
+
+            let knex = Database.getInstance().getKnex();
+
+            let result = await knex.raw(`
+                    select count(id)::int
+                    from users_otp where user_id = ?
+                    and created_at between now() - interval '1 day' and now();`,
+                    [id]
+            );
+            //console.log("result......",result.rows);
+
+            let count = parseInt(result.rows[0]["count"]);
+            return count;
+            // let users =
+            // const usersJson: UserInterface = users.toJSON();
+            // return usersJson;
+        }
+        catch(err) {
+            return 0;
+        }
+    }
+
+
 
     async getUserById(id: string): Promise<any> {
         try {
-            let users = await new User().where({id}).fetch();;
+            let users = await new User().where({id}).fetch();
             const usersJson: UserInterface = users.toJSON();
             return usersJson;
         }
@@ -76,16 +103,21 @@ class AuthService {
         }
     }
 
-    async storeUserOtp(userId: string, otp: string, mobileNo: string) {
+    async storeUserOtp(userId: string, otp: string, mobileNo: string, ip: string[]) {
         try {
-			const url = `${config.notificationServiceBaseUrl}${APIS.sendOTP}`;
+
+            await new UsersOTP({user_id: userId, otp : otp, ip: ip}).save();
+
+            const url = `${config.notificationServiceBaseUrl}${APIS.sendOTP}`;
 			const otpBody = {
 				mobile_no: mobileNo,
 				otp
-			}
+			};
 			await hitAPI(url, 'POST', otpBody);
-            const otpKey = redisKeys.usersOtp(userId);
-            await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
+
+            // const otpKey = redisKeys.usersOtp(userId);
+            // await RedisService.setKey(otpKey, otp, config.redisOtpExpiry);
+
         } catch(err) {
             throw err;
         }
@@ -93,14 +125,31 @@ class AuthService {
 
     async verifyUserOtp(userId: string, otp: string): Promise<boolean> {
         try {
-            const otpKey = redisKeys.usersOtp(userId);
-            const storedOTP = await RedisService.getKey(otpKey);
-            if(storedOTP === otp || otp === "9320") {
-                RedisService.deleteKey(otpKey);
-                return true;
-            } else {
-                return false;
-            }
+            // const otpKey = redisKeys.usersOtp(userId);
+            // const storedOTP = await RedisService.getKey(otpKey);
+            // if(storedOTP === otp || otp === "9320") {
+            //     RedisService.deleteKey(otpKey);
+            //     return true;
+            // } else {
+            //     return false;
+            // }
+
+            let userOTP =  await new UsersOTP()
+                .where({user_id : userId})
+                .orderBy('created_at', 'DESC')
+                .fetch({ require: false });
+
+
+            // console.log(userOTP);
+            const userOtpJson: UserOTPInterface = userOTP.toJSON();
+
+            // console.log(userOtpJson);
+
+            const storedOTP = userOtpJson.otp;
+
+            return storedOTP === otp;
+
+
         } catch(err) {
             throw err;
         }

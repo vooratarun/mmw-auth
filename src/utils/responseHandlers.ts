@@ -18,12 +18,12 @@ export async function errHandler(code: number, message: string, req: ei.Request,
 
         if(req && req.headers && req.headers["accept-encoding"] == "gzip") {
             res.set({ 'Content-Encoding': 'gzip'});
-            res.status(code).send(await gzip(JSON.stringify({status: code, message})));
+            res.status(code).send(await gzip(JSON.stringify({status: code, message ,data : {}})));
         }
-        else res.status(code).json({status: code, message});
+        else res.status(code).json({status: code, message, data : {}});
     }
     catch(err) {
-        res.status(code).json({status: code, message});
+        res.status(code).json({status: code, message, data : {}});
         console.log("getting error while zipping", err);
         logtraces( err, __filename, "successHandler", req.originalUrl);
     }
