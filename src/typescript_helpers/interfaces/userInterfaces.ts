@@ -12,7 +12,8 @@ export interface OnboardingInterface {
     name?: string,
     state_id?: string,
     device_token?: string,
-	show_onboarding?: boolean
+	show_onboarding?: boolean,
+    dob? : Date
 }
 
 

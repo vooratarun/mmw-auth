@@ -98,13 +98,19 @@ class AuthController {
             let stateId: string = handleStringParam(req.body.state_id);
             let deviceToken: string = handleStringParam(req.body.device_token);
             let referralKey: string = handleStringParam(req.body.referralKey);
-            // if(!stateId || !deviceToken) {
-            //     return logErrorAndSendToErrHandler(req, statusCode.INVALID_PARAMETERS.code, statusCode.INVALID_PARAMETERS.message, res, "updateOnboardingData", req.originalUrl, null);
-            // }
+            let dob: string = handleStringParam(req.body.dob);
+            if(!stateId) {
+                return logErrorAndSendToErrHandler(req, statusCode.STATE_MANDATORY.code, statusCode.STATE_MANDATORY.message, res, "updateOnboardingData", req.originalUrl, null);
+            }
+
+            if(!dob) {
+                return logErrorAndSendToErrHandler(req, statusCode.DOB_MANDATORY.code, statusCode.DOB_MANDATORY.message, res, "updateOnboardingData", req.originalUrl, null);
+            }
 
             const onBoardingData: OnboardingInterface = {
 				show_onboarding: false
             }
+
             if(name) {
                 onBoardingData.name = name
             }
@@ -113,6 +119,9 @@ class AuthController {
                 onBoardingData.state_id = stateId
             }
 
+            if(dob) {
+                onBoardingData.dob = new Date(dob)
+            }
 			if(deviceToken) {
                 onBoardingData.device_token = deviceToken
             }

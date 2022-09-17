@@ -23,6 +23,14 @@ var statusCode = {
     code: 400,
     message: "Invalid Parameters"
   },
+  "STATE_MANDATORY":{
+    code: 400,
+    message: "Please select state."
+  },
+  "DOB_MANDATORY":{
+    code: 400,
+    message: "Please select dob."
+  },
   "BAD_REQUEST": {
     code: 400,
     message: "Bad request"
