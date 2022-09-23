@@ -12,6 +12,8 @@ routerV1.post("/login", authController.login);
 
 routerV1.post("/login/verify", authController.loginVerify);
 
+routerV1.post("/truecaller/verify", authController.trueCallerVerify);
+
 routerV1.post("/update-onboarding", authHandler.verifyToken, authController.updateOnboardingData);
 
 routerV1.get("/onboarding-data", authController.getOnboardingData);

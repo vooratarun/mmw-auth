@@ -80,6 +80,44 @@ class AuthController {
         }
     }
 
+    async trueCallerVerify(req: ei.Request, res: ei.Response): Promise<void> {
+        try {
+            let mobileNo: string = handleStringParam(req.body.mobile_no);
+            let type:string = 'paid';
+
+            if(req.headers.platform === "playstore") {
+                type = "free";
+            }
+
+            const user: UserInterface = await authService.login(mobileNo,type, req.header("deviceId"));
+
+            let id: string = user.id;
+            // let referralKey: string = handleStringParam(req.body.referralKey);
+            const isTrueCallerValid: boolean =true;
+            if(isTrueCallerValid) {
+                await authService.invalidateJWTIfUserIsLoggedIn(id);
+                const user = await profileService.getUserById(id);
+                await authService.insertLoginTime(user.id);
+                const authToken = await authService.generateAuthToken(id);
+                // if(referralKey) {
+                //     //validate and add referral entry asynchronously
+                //     referralService.addReferralJoin(user.id, referralKey);
+                // }
+                const response = {
+                    id: user.id,
+                    show_onboarding: user.show_onboarding,
+                    authToken
+                }
+                successHandler(statusCode.SUCCESS.message, response, req, res);
+            } else {
+                errHandler(statusCode.INVALID_OTP.code,statusCode.INVALID_OTP.message, req, res);
+            }
+        }
+        catch(err) {
+            return logErrorAndSendToErrHandler(req, statusCode.SOMETHING_WENT_WRONG.code, statusCode.SOMETHING_WENT_WRONG.message, res, "loginVerify", req.originalUrl, err);
+        }
+    }
+
     async getOnboardingData(req: ei.Request, res: ei.Response): Promise<void> {
         try {
             const data = await authService.getStates();

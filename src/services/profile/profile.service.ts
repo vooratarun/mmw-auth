@@ -50,8 +50,10 @@ class ProfileService {
         try {
             let users = await new User().where({id}).fetch({withRelated: ['state_id']});
             const usersJson: UserInterface = users.toJSON();
-            delete usersJson.state_id.createdAt;
-            delete usersJson.state_id.updatedAt;
+            if(usersJson.state_id) {
+                delete usersJson.state_id.createdAt;
+                delete usersJson.state_id.updatedAt;
+            }
             return usersJson;
         }
         catch(err) {
