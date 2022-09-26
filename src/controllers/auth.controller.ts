@@ -85,6 +85,10 @@ class AuthController {
             let mobileNo: string = handleStringParam(req.body.mobile_no);
             let type:string = 'paid';
 
+            if(mobileNo.indexOf("+91") > -1) {
+                mobileNo = mobileNo.slice(3)
+            }
+
             if(req.headers.platform === "playstore") {
                 type = "free";
             }
