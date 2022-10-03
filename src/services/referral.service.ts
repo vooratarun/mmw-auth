@@ -41,8 +41,30 @@ class ReferralService {
             let imageUrl = config.logoUrl;
             let text = config.shareText.replace('{referralKey}', user.referral_key).replace('{referralLink}', referralUrl);
             let shareMessage = { text, imageUrl };
+            let steps = [
+                {
+                    "largeText" : "Share Referral link with friends",
+                    "smallText" : "Use the buttons below to invite"
+                },
+                {
+                    "largeText" : "Rs.10 for you and Rs.10 for your friend on signup",
+                    "smallText" : "When your friend makes their first deposit(min Rs.25)"
+                },
+                {
+                    "largeText" : "Get upto Rs.1,00,000",
+                    "smallText" : "Invite as many as 10,000 friends and even more"
+                }
 
-            let referralDetails = { referralKey: user.referral_key, referralUrl, bannerUrl, shareMessage, referrals, constants };
+            ]
+            let referralDetails = {
+                referralKey: user.referral_key,
+                referralUrl,
+                bannerUrl,
+                shareMessage,
+                referrals,
+                constants,
+                steps
+            };
 
             RedisService.setKey(redisKeys.userReferral(userId), JSON.stringify(referralDetails));
             return referralDetails;
