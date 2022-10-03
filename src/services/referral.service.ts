@@ -80,12 +80,12 @@ class ReferralService {
             let userReferral = await new Referral().where({referral_id : userId}).fetchAll();
             let referrals: ReferralInterface[] = userReferral.toJSON();
             let referralList = [];
-            referrals.forEach(async (referral: any) => {
+            for (const referral of referrals) {
                 let user  = await profileService.getUserById(referral.user_id);
                 let displayName = user.name && user.name != 'Optimus Prime' ? user.name : user.username;
                 let data = { status : referral.user_status, name : displayName, credits: referral.referral_credits };
                 referralList.push(data);
-            });
+            }
             return referralList;
         } catch(err) {
             console.log(err);
